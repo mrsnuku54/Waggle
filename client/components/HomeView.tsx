@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router'
 import { Owner } from '../../models/owners'
 import { Pet } from '../../models/pets'
 import PetCard from './PetCard'
