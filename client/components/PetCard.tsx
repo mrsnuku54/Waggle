@@ -4,7 +4,7 @@ interface Props {
 	pet: Pet
 }
 
-export default function PetCard({ pet }: Props) {
+function PetCard({ pet }: Props) {
 	return (
 		<article className="overflow-hidden rounded-xl border border-gray-200 bg-white">
 			<img src={pet.photo_url} alt={pet.name} className="h-48 w-full object-cover" />
@@ -15,3 +15,5 @@ export default function PetCard({ pet }: Props) {
 		</article>
 	)
 }
+
+export default PetCard
