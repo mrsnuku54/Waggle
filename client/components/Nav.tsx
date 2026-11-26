@@ -14,6 +14,7 @@ function Nav({ isLoggedIn, onLogout }: Props) {
 				<>
 					<Link to="/browse">Browse</Link>
 					<Link to="/matches">Matches</Link>
+					<Link to="/settings">Settings</Link>
 					<button type="button" onClick={onLogout}>
 						Log out
 					</button>
