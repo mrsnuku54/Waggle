@@ -1,0 +1,44 @@
+// @vitest-environment jsdom
+// @vitest-environment jsdom
+import { describe, it, expect, afterEach } from 'vitest'
+import { render, screen, cleanup } from '@testing-library/react'
+import { MemoryRouter } from 'react-router'
+import HomeView from './HomeView'
+import { sampleOwner, samplePets } from '../data/sampleData'
+import { Owner } from '../../models/owners'
+import { Pet } from '../../models/pets'
+
+function renderHome(owner: Owner | null, pets: Pet[]) {
+	return render(
+		<MemoryRouter>
+			<HomeView owner={owner} pets={pets} />
+		</MemoryRouter>,
+	)
+}
+
+afterEach(() => {
+	cleanup()
+})
+
+describe('HomeView', () => {
+	it('shows the tagline and main image when logged out', () => {
+		renderHome(null, [])
+
+		expect(screen.getByText('All the swipes, none of the regret!')).toBeTruthy()
+		expect(screen.getByAltText('Two dogs playing together in a park')).toBeTruthy()
+	})
+
+	it('shows the create pet button when logged in with no pet', () => {
+		renderHome(sampleOwner, [])
+
+		expect(screen.getByRole('link', { name: 'Create your pet profile' })).toBeTruthy()
+	})
+
+	it('shows the pet and links when logged in with a pet', () => {
+		renderHome(sampleOwner, samplePets)
+
+		expect(screen.getByText('Welcome, Sam')).toBeTruthy()
+		expect(screen.getByText('Max')).toBeTruthy()
+		expect(screen.getByRole('link', { name: 'Edit pet' }).getAttribute('href')).toBe('/pets/1/edit')
+	})
+})
