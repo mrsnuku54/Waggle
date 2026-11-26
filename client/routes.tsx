@@ -7,6 +7,7 @@ import EditPet from './pages/EditPet'
 import SignUp from './pages/SignUp'
 import Login from './pages/Login'
 import Settings from './pages/Settings'
+import Browse from './pages/Browse'
 
 const routes = createRoutesFromElements(
   <Route path="/" element={<Layout />}>
@@ -16,6 +17,7 @@ const routes = createRoutesFromElements(
     <Route path="pets/new" element={<NewPet />} />
     <Route path="pets/:id/edit" element={<EditPet />} />
     <Route path="settings" element={<Settings />} />
+    <Route path="browse" element={<Browse />} />
   </Route>,
 )
 
