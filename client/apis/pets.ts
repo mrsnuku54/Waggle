@@ -1,9 +1,13 @@
 import request from 'superagent'
 import { Pet, PetData } from '../../models/pets'
 
-const rootUrl = '/api/v1'
+const rootURL = new URL(`/api/v1`, document.baseURI)
 
-export async function addPet(pet: PetData): Promise<Pet> {
-	const res = await request.post(`${rootUrl}/pets`).send(pet)
-	return res.body
+export async function addPet(pet: PetData) {
+	const response = await request.post(`${rootURL}/pets`).send(pet)
+	return response.body.pet as Pet
+}
+
+export async function updatePet(id: number, pet: PetData) {
+	await request.patch(`${rootURL}/pets/${id}`).send(pet)
 }
