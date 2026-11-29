@@ -1,12 +1,20 @@
 import HomeView from '../components/HomeView'
-import { sampleOwner, samplePets } from '../data/sampleData'
+import { samplePets } from '../data/sampleData'
+import { useOwner } from '../hooks/useOwner'
 
 function Home() {
-	// TODO: swap for useUser() (Travis) and useMyPets() when ready
-	const owner = sampleOwner
+	const owner = useOwner()
 	const pets = samplePets
 
-	return <HomeView owner={owner} pets={pets} />
+	if (owner.isPending) {
+		return <p role="status">Loading your profile...</p>
+	}
+
+	if (owner.isError) {
+		return <p role="alert">Could not load your profile: {owner.error.message}</p>
+	}
+
+	return <HomeView owner={owner.data ?? null} pets={pets} />
 }
 
 export default Home

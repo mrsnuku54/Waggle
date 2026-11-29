@@ -1,22 +1,40 @@
+import { useEffect, useState } from 'react'
 import { Outlet, useNavigate } from 'react-router'
 import Nav from './Nav'
-import { sampleOwner } from '../data/sampleData'
+import { supabase } from '../../supabase'
 
 function Layout() {
 	const navigate = useNavigate()
+	const [isLoggedIn, setIsLoggedIn] = useState(false)
+	const [logoutError, setLogoutError] = useState('')
 
-	// TODO: swap for useUser() (Travis)
-	const owner = sampleOwner
+	useEffect(() => {
+		const {
+			data: { subscription },
+		} = supabase.auth.onAuthStateChange((_event, session) => {
+			setIsLoggedIn(!!session)
+		})
 
-	function handleLogout() {
-		// TODO (Travis): await supabase.auth.signOut()
+		return () => subscription.unsubscribe()
+	}, [])
+
+	async function handleLogout() {
+		setLogoutError('')
+		const { error } = await supabase.auth.signOut()
+
+		if (error) {
+			setLogoutError(error.message)
+			return
+		}
+
 		navigate('/login')
 	}
 
 	return (
 		<>
 			<header>
-				<Nav isLoggedIn={!!owner} onLogout={handleLogout} />
+				{logoutError && <p role="alert">{logoutError}</p>}
+				<Nav isLoggedIn={isLoggedIn} onLogout={handleLogout} />
 			</header>
 			<main>
 				<Outlet />
