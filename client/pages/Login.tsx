@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router'
 import LoginForm from '../components/LoginForm'
 import GoogleButton from '../components/GoogleButton'
 import { LoginData } from '../../models/owners'
+import { supabase } from '../../supabase'
 
 function Login() {
   const navigate = useNavigate()
@@ -15,11 +16,11 @@ function Login() {
     setIsSubmitting(true)
 
     try {
-      // TODO (Travis): call supabase.auth.signInWithPassword({ email, password })
-      // and throw the error if there is one
-      console.info('Login details ready for Travis:', data.email)
-      throw new Error('Log in is not connected yet')
-
+      const { error } = await supabase.auth.signInWithPassword({
+        email: data.email,
+        password: data.password,
+      })
+      if (error) throw error
       navigate('/')
     } catch (error) {
       const message = error instanceof Error ? error.message : ''
@@ -45,7 +46,11 @@ function Login() {
       // })
       throw new Error('Google sign-in is not connected yet')
     } catch (error) {
-      setServerError(error instanceof Error ? error.message : 'Could not sign in with Google.')
+      setServerError(
+        error instanceof Error
+          ? error.message
+          : 'Could not sign in with Google.',
+      )
       setIsGoogleLoading(false)
     }
   }
@@ -53,7 +58,11 @@ function Login() {
   return (
     <section className="login">
       <h1>Log in</h1>
-      <LoginForm onSubmit={handleSubmit} serverError={serverError} isSubmitting={isSubmitting} />
+      <LoginForm
+        onSubmit={handleSubmit}
+        serverError={serverError}
+        isSubmitting={isSubmitting}
+      />
       <p className="divider">or</p>
       <GoogleButton onClick={handleGoogle} isLoading={isGoogleLoading} />
     </section>
