@@ -4,30 +4,24 @@ import SignUpForm from '../components/SignUpForm'
 import GoogleButton from '../components/GoogleButton'
 import { SignUpData } from '../../models/owners'
 import { supabase } from '../../supabase'
-import { useAddOwner } from '../hooks/useAddOwner'
 
 function SignUp() {
   const navigate = useNavigate()
   const [serverError, setServerError] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isGoogleLoading, setIsGoogleLoading] = useState(false)
-  const addOwnerMutate = useAddOwner()
+
   async function handleSubmit(data: SignUpData) {
     setServerError('')
     setIsSubmitting(true)
 
     try {
-      // TODO (Travis): call supabase.auth.signUp({ email, password }),
-      // then POST /api/v1/owners with { auth_id, name, email }
       const { error } = await supabase.auth.signUp({
         email: data.email,
         password: data.password,
+        options: { data: { name: data.name } },
       })
-      console.info('Sign up details ready for Travis:', data.email)
-      if (error) {
-        throw new Error("Couldn't sign up")
-      }
-      addOwnerMutate.mutate({ email: data.email, name: data.name })
+      if (error) throw error
 
       navigate('/pets/new')
     } catch (error) {

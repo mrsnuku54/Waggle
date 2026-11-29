@@ -1,15 +1,32 @@
 import LocationForm from '../components/LocationForm'
 import { useUpdateLocation } from '../hooks/useUpdateLocation'
-import { sampleOwner } from '../data/sampleData'
+import { useOwner } from '../hooks/useOwner'
+import { Link } from 'react-router'
 
 function Settings() {
 	const updateLocation = useUpdateLocation()
-
-	// TODO: swap for useUser() (Travis)
-	const owner = sampleOwner
+	const owner = useOwner()
 
 	function handleSubmit(location: string) {
 		updateLocation.mutate(location)
+	}
+
+	if (owner.isPending) {
+		return <p role="status">Loading your profile...</p>
+	}
+
+	if (owner.isError) {
+		return <p role="alert">Could not load your profile: {owner.error.message}</p>
+	}
+
+	if (!owner.data) {
+		return (
+			<section className="settings">
+				<h1>Settings</h1>
+				<p>Log in to manage your profile.</p>
+				<Link to="/login">Log in</Link>
+			</section>
+		)
 	}
 
 	return (
@@ -23,7 +40,7 @@ function Settings() {
 			)}
 
 			<LocationForm
-				initialLocation={owner.location ?? ''}
+				initialLocation={owner.data.location ?? ''}
 				onSubmit={handleSubmit}
 				isSubmitting={updateLocation.isPending}
 			/>
