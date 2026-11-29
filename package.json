@@ -27,6 +27,7 @@
     ]
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.119.2",
     "express": "^4.22.1",
     "knex": "^2.5.1",
     "sqlite3": "^5.1.7",
