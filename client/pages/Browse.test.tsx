@@ -2,6 +2,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { MemoryRouter } from 'react-router'
 import Browse from './Browse'
 import { addSwipe } from '../apis/swipes'
 import { useOwner } from '../hooks/useOwner'
@@ -24,14 +25,16 @@ function renderBrowse() {
 
 	return render(
 		<QueryClientProvider client={queryClient}>
-			<Browse />
+			<MemoryRouter>
+				<Browse />
+			</MemoryRouter>
 		</QueryClientProvider>,
 	)
 }
 
 beforeEach(() => {
 	vi.mocked(useOwner).mockReturnValue({
-		data: sampleOwner,
+		data: { ...sampleOwner, location: 'Auckland' },
 		isPending: false,
 		isError: false,
 	} as ReturnType<typeof useOwner>)
@@ -61,6 +64,22 @@ describe('Browse page', () => {
 		expect(screen.getByRole('button', { name: 'Pass on Luna' })).toBeTruthy()
 	})
 
+	it('asks the owner to set a location before browsing', () => {
+		vi.mocked(useOwner).mockReturnValue({
+			data: { ...sampleOwner, location: null },
+			isPending: false,
+			isError: false,
+		} as ReturnType<typeof useOwner>)
+
+		renderBrowse()
+
+		expect(screen.getByText('Choose your location before browsing pets in your region.')).toBeTruthy()
+		expect(screen.getByRole('link', { name: 'Set your location' }).getAttribute('href')).toBe(
+			'/settings',
+		)
+		expect(screen.queryByAltText('Luna')).toBeNull()
+	})
+
 	it('clicking Like calls the API with liked: true and moves on', async () => {
 		renderBrowse()
 
@@ -86,7 +105,7 @@ describe('Browse page', () => {
 		)
 	})
 
-	it('shows No more pets nearby after the last pet', async () => {
+	it("shows no more pets in the owner's location after the last pet", async () => {
 		renderBrowse()
 
 		fireEvent.click(screen.getByRole('button', { name: 'Pass on Luna' }))
@@ -95,6 +114,6 @@ describe('Browse page', () => {
 		await waitFor(() => expect(screen.getByRole('button', { name: 'Pass on Pippa' })).toBeTruthy())
 		fireEvent.click(screen.getByRole('button', { name: 'Pass on Pippa' }))
 
-		await waitFor(() => expect(screen.getByText('No more pets nearby')).toBeTruthy())
+		await waitFor(() => expect(screen.getByText('No more pets in your location')).toBeTruthy())
 	})
 })
