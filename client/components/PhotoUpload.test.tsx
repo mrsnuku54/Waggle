@@ -1,19 +1,14 @@
 // @vitest-environment jsdom
-import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest'
-import { render, screen, cleanup, fireEvent } from '@testing-library/react'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import PhotoUpload, { PhotoDraft } from './PhotoUpload'
 
-function makeFile(name: string) {
-	return new File(['photo'], name, { type: 'image/png' })
-}
-
-function makeDraft(name: string): PhotoDraft {
-	return { file: makeFile(name), previewUrl: `blob:${name}`, alt: '' }
+function makeFile(name: string, type = 'image/png') {
+	return new File(['photo'], name, { type })
 }
 
 beforeEach(() => {
-	let count = 0
-	URL.createObjectURL = vi.fn(() => `blob:preview-${++count}`)
+	URL.createObjectURL = vi.fn(() => 'blob:preview')
 	URL.revokeObjectURL = vi.fn()
 })
 
@@ -22,45 +17,50 @@ afterEach(() => {
 })
 
 describe('PhotoUpload', () => {
-	it('renders the add photos input with a label', () => {
-		render(<PhotoUpload photos={[]} onChange={vi.fn()} />)
+	it('renders the add-photo input with a label', () => {
+		render(<PhotoUpload photo={null} onChange={vi.fn()} altText="Pet" />)
 
-		expect(screen.getByLabelText('Add photos')).toBeTruthy()
+		expect(screen.getByLabelText('Add photo')).toBeTruthy()
 	})
 
-	it('adds the chosen photos with previews', () => {
+	it('returns a selected image with a preview URL', () => {
 		const onChange = vi.fn()
-		render(<PhotoUpload photos={[]} onChange={onChange} />)
+		const file = makeFile('pet.png')
+		render(<PhotoUpload photo={null} onChange={onChange} altText="Pet" />)
 
-		fireEvent.change(screen.getByLabelText('Add photos'), {
-			target: { files: [makeFile('max-1.png'), makeFile('max-2.png')] },
+		fireEvent.change(screen.getByLabelText('Add photo'), {
+			target: { files: [file] },
 		})
 
-		const added = onChange.mock.calls[0][0] as PhotoDraft[]
-		expect(added).toHaveLength(2)
-		expect(added[0].previewUrl).toBe('blob:preview-1')
+		expect(onChange).toHaveBeenCalledWith({
+			file,
+			previewUrl: 'blob:preview',
+		})
 	})
 
-	it('shows an error and does not add a 4th photo', () => {
+	it('rejects unsupported image types', () => {
 		const onChange = vi.fn()
-		const threePhotos = [makeDraft('a.png'), makeDraft('b.png'), makeDraft('c.png')]
-		render(<PhotoUpload photos={threePhotos} onChange={onChange} />)
+		render(<PhotoUpload photo={null} onChange={onChange} altText="Pet" />)
 
-		fireEvent.change(screen.getByLabelText('Add photos'), {
-			target: { files: [makeFile('d.png')] },
+		fireEvent.change(screen.getByLabelText('Add photo'), {
+			target: { files: [makeFile('pet.svg', 'image/svg+xml')] },
 		})
 
-		expect(screen.getByRole('alert').textContent).toBe('You can add up to 3 photos')
+		expect(screen.getByRole('alert').textContent).toBe('Choose a JPEG, PNG, or WebP image.')
 		expect(onChange).not.toHaveBeenCalled()
 	})
 
-	it('removes a photo', () => {
+	it('removes the selected image and revokes its preview URL', () => {
 		const onChange = vi.fn()
-		const twoPhotos = [makeDraft('a.png'), makeDraft('b.png')]
-		render(<PhotoUpload photos={twoPhotos} onChange={onChange} />)
+		const photo: PhotoDraft = {
+			file: makeFile('pet.png'),
+			previewUrl: 'blob:preview',
+		}
+		render(<PhotoUpload photo={photo} onChange={onChange} altText="Pet" />)
 
-		fireEvent.click(screen.getByRole('button', { name: 'Remove photo 1' }))
+		fireEvent.click(screen.getByRole('button', { name: 'Remove photo' }))
 
-		expect(onChange).toHaveBeenCalledWith([twoPhotos[1]])
+		expect(URL.revokeObjectURL).toHaveBeenCalledWith('blob:preview')
+		expect(onChange).toHaveBeenCalledWith(null)
 	})
 })

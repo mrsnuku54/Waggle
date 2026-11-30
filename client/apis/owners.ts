@@ -39,23 +39,3 @@ export async function updateMyLocation(location: string) {
 
   if (error) throw error
 }
-
-export async function addOwner(
-  owner: Pick<Owner, 'name' | 'email'>,
-): Promise<Owner> {
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-
-  const { data, error } = await supabase
-    .from('owners')
-    .insert({ name: owner.name, email: owner.email, auth_id: user?.auth_id })
-    .select()
-    .single()
-
-  if (error) {
-    throw new Error(error.message)
-  }
-
-  return data
-}
