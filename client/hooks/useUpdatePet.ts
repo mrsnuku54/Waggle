@@ -6,7 +6,17 @@ export function useUpdatePet() {
 	const queryClient = useQueryClient()
 
 	return useMutation({
-		mutationFn: ({ id, pet }: { id: number; pet: PetData }) => updatePet(id, pet),
+		mutationFn: ({
+			id,
+			ownerId,
+			pet,
+			photo,
+		}: {
+			id: number
+			ownerId: number
+			pet: PetData
+			photo: File | null
+		}) => updatePet(id, ownerId, pet, photo),
 		onSuccess: () => {
 			queryClient.invalidateQueries({ queryKey: ['pets'] })
 		},

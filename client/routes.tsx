@@ -8,6 +8,7 @@ import SignUp from './pages/SignUp'
 import Login from './pages/Login'
 import Settings from './pages/Settings'
 import Browse from './pages/Browse'
+import Matches from './pages/Matches'
 
 const routes = createRoutesFromElements(
   <Route path="/" element={<Layout />}>
@@ -18,6 +19,7 @@ const routes = createRoutesFromElements(
     <Route path="pets/:id/edit" element={<EditPet />} />
     <Route path="settings" element={<Settings />} />
     <Route path="browse" element={<Browse />} />
+    <Route path="matches" element={<Matches />} />
   </Route>,
 )
 

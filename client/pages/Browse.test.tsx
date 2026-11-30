@@ -1,13 +1,21 @@
 // @vitest-environment jsdom
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import Browse from './Browse'
 import { addSwipe } from '../apis/swipes'
+import { useOwner } from '../hooks/useOwner'
+import { useMyPets } from '../hooks/useMyPets'
+import { useBrowsePets } from '../hooks/useBrowsePets'
+import { sampleOwner, samplePets, sampleBrowsePets } from '../data/sampleData'
 
 vi.mock('../apis/swipes', () => ({
-	addSwipe: vi.fn().mockResolvedValue({ matched: false }),
+	addSwipe: vi.fn().mockResolvedValue(undefined),
 }))
+
+vi.mock('../hooks/useOwner', () => ({ useOwner: vi.fn() }))
+vi.mock('../hooks/useMyPets', () => ({ useMyPets: vi.fn() }))
+vi.mock('../hooks/useBrowsePets', () => ({ useBrowsePets: vi.fn() }))
 
 function renderBrowse() {
 	const queryClient = new QueryClient({
@@ -20,6 +28,24 @@ function renderBrowse() {
 		</QueryClientProvider>,
 	)
 }
+
+beforeEach(() => {
+	vi.mocked(useOwner).mockReturnValue({
+		data: sampleOwner,
+		isPending: false,
+		isError: false,
+	} as ReturnType<typeof useOwner>)
+	vi.mocked(useMyPets).mockReturnValue({
+		data: samplePets,
+		isPending: false,
+		isError: false,
+	} as ReturnType<typeof useMyPets>)
+	vi.mocked(useBrowsePets).mockReturnValue({
+		data: sampleBrowsePets,
+		isPending: false,
+		isError: false,
+	} as ReturnType<typeof useBrowsePets>)
+})
 
 afterEach(() => {
 	cleanup()
@@ -60,13 +86,15 @@ describe('Browse page', () => {
 		)
 	})
 
-	it('shows No more pets nearby after the last pet', () => {
+	it('shows No more pets nearby after the last pet', async () => {
 		renderBrowse()
 
 		fireEvent.click(screen.getByRole('button', { name: 'Pass on Luna' }))
+		await waitFor(() => expect(screen.getByRole('button', { name: 'Pass on Biscuit' })).toBeTruthy())
 		fireEvent.click(screen.getByRole('button', { name: 'Pass on Biscuit' }))
+		await waitFor(() => expect(screen.getByRole('button', { name: 'Pass on Pippa' })).toBeTruthy())
 		fireEvent.click(screen.getByRole('button', { name: 'Pass on Pippa' }))
 
-		expect(screen.getByText('No more pets nearby')).toBeTruthy()
+		await waitFor(() => expect(screen.getByText('No more pets nearby')).toBeTruthy())
 	})
 })

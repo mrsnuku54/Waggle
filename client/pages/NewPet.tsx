@@ -7,8 +7,8 @@ function NewPet() {
 	const addPet = useAddPet()
 	const navigate = useNavigate()
 
-	function handleSubmit(pet: PetData) {
-		addPet.mutate(pet, {
+	function handleSubmit(pet: PetData, photo: File | null) {
+		addPet.mutate({ pet, photo }, {
 			onSuccess: () => navigate('/'),
 		})
 	}
@@ -17,7 +17,9 @@ function NewPet() {
 		<section className="new-pet">
 			<h1>Add your pet</h1>
 
-			{addPet.isError && <p role="alert">Could not save your pet. Try again.</p>}
+			{addPet.isError && (
+				<p role="alert">Could not save your pet: {addPet.error.message}</p>
+			)}
 
 			<PetForm onSubmit={handleSubmit} submitLabel="Save pet" isSubmitting={addPet.isPending} />
 		</section>

@@ -1,9 +1,10 @@
 import { useState, FormEvent, ChangeEvent } from 'react'
 import { PetData } from '../../models/pets'
+import PhotoUpload, { PhotoDraft } from './PhotoUpload'
 
 interface Props {
 	initialValues?: PetData
-	onSubmit: (pet: PetData) => void
+	onSubmit: (pet: PetData, photoFile: File | null) => void
 	submitLabel: string
 	isSubmitting?: boolean
 }
@@ -24,7 +25,10 @@ function PetForm({ initialValues, onSubmit, submitLabel, isSubmitting = false }:
 	const [form, setForm] = useState(
 		initialValues ? { ...initialValues, age: initialValues.age?.toString() ?? '' } : emptyForm,
 	)
-	const [errors, setErrors] = useState({ name: '', photo_url: '' })
+	const [photo, setPhoto] = useState<PhotoDraft | null>(
+		initialValues?.photo_url ? { previewUrl: initialValues.photo_url } : null,
+	)
+	const [errors, setErrors] = useState({ name: '', photo: '' })
 
 	function handleChange(
 		e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,
@@ -37,13 +41,20 @@ function PetForm({ initialValues, onSubmit, submitLabel, isSubmitting = false }:
 
 		const newErrors = {
 			name: form.name.trim() ? '' : 'Name is required',
-			photo_url: form.photo_url.trim() ? '' : 'Photo is required',
+			photo: photo ? '' : 'Photo is required',
 		}
 		setErrors(newErrors)
 
-		if (newErrors.name || newErrors.photo_url) return
+		if (newErrors.name || newErrors.photo) return
 
-		onSubmit({ ...form, age: form.age ? Number(form.age) : null })
+		onSubmit(
+			{
+				...form,
+				age: form.age ? Number(form.age) : null,
+				photo_url: photo?.file ? initialValues?.photo_url ?? '' : photo.previewUrl,
+			},
+			photo?.file ?? null,
+		)
 	}
 
 	return (
@@ -61,19 +72,15 @@ function PetForm({ initialValues, onSubmit, submitLabel, isSubmitting = false }:
 				{errors.name && <p id="name-error" className="form-error">{errors.name}</p>}
 			</div>
 
-			<div className="form-field">
-				<label htmlFor="photo_url">Photo URL *</label>
-				<input
-					id="photo_url"
-					name="photo_url"
-					type="url"
-					value={form.photo_url}
-					onChange={handleChange}
-					aria-invalid={!!errors.photo_url}
-					aria-describedby="photo-error"
-				/>
-				{errors.photo_url && <p id="photo-error" className="form-error">{errors.photo_url}</p>}
-			</div>
+			<PhotoUpload
+				photo={photo}
+				onChange={(updatedPhoto) => {
+					setPhoto(updatedPhoto)
+					if (updatedPhoto) setErrors({ ...errors, photo: '' })
+				}}
+				altText={form.name.trim() || 'Pet photo'}
+			/>
+			{errors.photo && <p role="alert" className="form-error">{errors.photo}</p>}
 
 			<div className="form-field">
 				<label htmlFor="species">Species</label>

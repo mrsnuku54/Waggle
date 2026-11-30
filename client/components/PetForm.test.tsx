@@ -1,7 +1,11 @@
 // @vitest-environment jsdom
-import { describe, it, expect, vi, afterEach } from 'vitest'
+import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest'
 import { render, screen, cleanup, fireEvent } from '@testing-library/react'
 import PetForm from './PetForm'
+
+beforeEach(() => {
+  URL.createObjectURL = vi.fn(() => 'blob:preview')
+})
 
 afterEach(() => {
   cleanup()
@@ -11,7 +15,7 @@ describe('PetForm', () => {
   it('renders every field with a label', () => {
     render(<PetForm onSubmit={vi.fn()} submitLabel="Save pet" />)
 
-    const labels = ['Name *', 'Photo URL *', 'Species', 'Breed', 'Age', 'Size', 'Bio', 'Likes', 'Dislikes']
+    const labels = ['Name *', 'Add photo', 'Species', 'Breed', 'Age', 'Size', 'Bio', 'Likes', 'Dislikes']
     labels.forEach((label) => {
       expect(screen.getByLabelText(label)).toBeTruthy()
     })
@@ -33,13 +37,15 @@ describe('PetForm', () => {
     render(<PetForm onSubmit={onSubmit} submitLabel="Save pet" />)
 
     fireEvent.change(screen.getByLabelText('Name *'), { target: { value: 'Max' } })
-    fireEvent.change(screen.getByLabelText('Photo URL *'), {
-      target: { value: 'https://example.com/max.jpg' },
+    const photo = new File(['photo'], 'max.png', { type: 'image/png' })
+    fireEvent.change(screen.getByLabelText('Add photo'), {
+      target: { files: [photo] },
     })
     fireEvent.click(screen.getByRole('button', { name: 'Save pet' }))
 
     expect(onSubmit).toHaveBeenCalledWith(
-      expect.objectContaining({ name: 'Max', photo_url: 'https://example.com/max.jpg', age: null }),
+      expect.objectContaining({ name: 'Max', photo_url: '', age: null }),
+      photo,
     )
   })
 

@@ -1,84 +1,67 @@
 import { ChangeEvent, useState } from 'react'
 
 export interface PhotoDraft {
-	file: File
+	file?: File
 	previewUrl: string
-	alt: string
 }
 
 interface Props {
-	photos: PhotoDraft[]
-	onChange: (photos: PhotoDraft[]) => void
+	photo: PhotoDraft | null
+	onChange: (photo: PhotoDraft | null) => void
+	altText: string
 }
 
-const MAX_PHOTOS = 3
-
-function PhotoUpload({ photos, onChange }: Props) {
+function PhotoUpload({ photo, onChange, altText }: Props) {
 	const [error, setError] = useState('')
 
-	function handleFiles(e: ChangeEvent<HTMLInputElement>) {
-		const files = Array.from(e.target.files ?? [])
+	function handleFileChange(e: ChangeEvent<HTMLInputElement>) {
+		const file = e.target.files?.[0]
 		e.target.value = ''
 
-		if (photos.length + files.length > MAX_PHOTOS) {
-			setError('You can add up to 3 photos')
+		if (!file) return
+
+		if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+			setError('Choose a JPEG, PNG, or WebP image.')
 			return
 		}
 
+		if (photo?.file) URL.revokeObjectURL(photo.previewUrl)
 		setError('')
-		const newPhotos = files.map((file) => ({
-			file,
-			previewUrl: URL.createObjectURL(file),
-			alt: '',
-		}))
-		onChange([...photos, ...newPhotos])
+		onChange({ file, previewUrl: URL.createObjectURL(file) })
 	}
 
-	function handleAltChange(index: number, alt: string) {
-		onChange(photos.map((photo, i) => (i === index ? { ...photo, alt } : photo)))
-	}
-
-	function handleRemove(index: number) {
-		URL.revokeObjectURL(photos[index].previewUrl)
+	function handleRemove() {
+		if (photo?.file) URL.revokeObjectURL(photo.previewUrl)
 		setError('')
-		onChange(photos.filter((_, i) => i !== index))
+		onChange(null)
 	}
 
 	return (
 		<fieldset className="photo-upload">
-			<legend>Photos (up to 3)</legend>
+			<legend>Pet photo *</legend>
 
-			<label htmlFor="photos">Add photos</label>
+			<label htmlFor="photo">Add photo</label>
 			<input
-				id="photos"
+				id="photo"
 				type="file"
-				accept="image/*"
-				multiple
-				onChange={handleFiles}
-				aria-describedby="photos-error"
+				accept="image/jpeg,image/png,image/webp"
+				onChange={handleFileChange}
+				aria-describedby="photo-error"
 			/>
 			{error && (
-				<p id="photos-error" role="alert" className="form-error">
+				<p id="photo-error" role="alert" className="form-error">
 					{error}
 				</p>
 			)}
 
-			<ul className="photo-list">
-				{photos.map((photo, index) => (
-					<li key={photo.previewUrl}>
-						<img src={photo.previewUrl} alt={photo.alt} width={120} height={120} />
-						<label htmlFor={`alt-${index}`}>Describe photo {index + 1}</label>
-						<input
-							id={`alt-${index}`}
-							value={photo.alt}
-							onChange={(e) => handleAltChange(index, e.target.value)}
-						/>
-						<button type="button" onClick={() => handleRemove(index)}>
-							Remove photo {index + 1}
-						</button>
-					</li>
-				))}
-			</ul>
+			{photo && (
+				<div className="photo-preview">
+					<img src={photo.previewUrl} alt={altText} width={120} height={120} />
+					<button type="button" onClick={handleRemove}>
+						Remove photo
+					</button>
+				</div>
+			)}
 		</fieldset>
 	)
 }
