@@ -54,30 +54,14 @@ export async function getPet(id: number, ownerId: number): Promise<Pet | null> {
   return data
 }
 
-export async function getBrowsePets(ownerId: number, swiperPetId: number): Promise<Pet[]> {
-  const { data: swipes, error: swipesError } = await supabase
-    .from('swipes')
-    .select('swiped_pet_id')
-    .eq('swiper_pet_id', swiperPetId)
-
-  if (swipesError) throw swipesError
-
-  const swipedPetIds = swipes.map((swipe) => swipe.swiped_pet_id)
-  let query = supabase
-    .from('pets')
-    .select(petColumns)
-    .neq('owner_id', ownerId)
-    .order('created_at', { ascending: true })
-
-  if (swipedPetIds.length > 0) {
-    query = query.not('id', 'in', `(${swipedPetIds.join(',')})`)
-  }
-
-  const { data, error } = await query
+export async function getBrowsePets(swiperPetId: number): Promise<Pet[]> {
+  const { data, error } = await supabase.rpc('get_browse_pets', {
+    p_swiper_pet_id: swiperPetId,
+  })
 
   if (error) throw error
 
-  return data
+  return data ?? []
 }
 
 export async function addPet(pet: PetData, photo: File | null): Promise<Pet> {

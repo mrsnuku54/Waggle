@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import NotificationNavLink from './NotificationNavLink'
 
 interface Props {
 	isLoggedIn: boolean
@@ -14,6 +15,7 @@ function Nav({ isLoggedIn, onLogout }: Props) {
 				<>
 					<Link to="/browse">Browse</Link>
 					<Link to="/matches">Matches</Link>
+					<NotificationNavLink />
 					<Link to="/settings">Settings</Link>
 					<button type="button" onClick={onLogout}>
 						Log out

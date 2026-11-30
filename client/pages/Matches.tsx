@@ -74,6 +74,7 @@ function Matches() {
                   'date unavailable'
                 )}
               </p>
+              <Link to={`/matches/${match.id}`}>Open chat with {match.pet.name}</Link>
             </li>
           ))}
         </ul>

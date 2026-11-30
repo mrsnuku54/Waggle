@@ -9,6 +9,8 @@ import Login from './pages/Login'
 import Settings from './pages/Settings'
 import Browse from './pages/Browse'
 import Matches from './pages/Matches'
+import Match from './pages/Match'
+import Notifications from './pages/Notifications'
 
 const routes = createRoutesFromElements(
   <Route path="/" element={<Layout />}>
@@ -20,6 +22,8 @@ const routes = createRoutesFromElements(
     <Route path="settings" element={<Settings />} />
     <Route path="browse" element={<Browse />} />
     <Route path="matches" element={<Matches />} />
+    <Route path="matches/:matchId" element={<Match />} />
+    <Route path="notifications" element={<Notifications />} />
   </Route>,
 )
 

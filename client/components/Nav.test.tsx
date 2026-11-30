@@ -4,6 +4,10 @@ import { render, screen, cleanup, fireEvent } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import Nav from './Nav'
 
+vi.mock('./NotificationNavLink', () => ({
+	default: () => <a href="/notifications">Notifications</a>,
+}))
+
 afterEach(() => {
 	cleanup()
 })
