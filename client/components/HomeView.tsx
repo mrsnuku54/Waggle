@@ -57,7 +57,7 @@ function HomeView({ owner, pets }: Props) {
 					Create your pet profile
 				</Link>
 			)}
-			
+			 
 		</section>
 	)
 }
