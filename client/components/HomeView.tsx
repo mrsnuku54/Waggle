@@ -34,7 +34,7 @@ function HomeView({ owner, pets }: Props) {
 		<section className="mx-auto flex max-w-3xl flex-col gap-6 p-6">
 			<h1 className="text-3xl font-bold">Welcome, {owner.name}</h1>
 
-			{pets.length > 0 ? (
+					{pets.length > 0 ? (
 				<>
 					<h2 className="text-2xl font-bold">Your pets</h2>
 					<ul className="flex flex-col gap-6">
@@ -48,17 +48,16 @@ function HomeView({ owner, pets }: Props) {
 						))}
 					</ul>
 
-					<nav aria-label="Main" className="flex flex-wrap gap-4">
-						<Link to="/browse" className={buttonClass}>Browse</Link>
-						<Link to="/matches" className={linkClass}>Matches</Link>
-						<Link to="/pets/new" className={linkClass}>Add another pet</Link>
-					</nav>
+					<Link to="/pets/new" className={buttonClass + ' self-start'}>
+						Add another pet
+					</Link>
 				</>
 			) : (
 				<Link to="/pets/new" className={buttonClass + ' self-start'}>
 					Create your pet profile
 				</Link>
 			)}
+			
 		</section>
 	)
 }
