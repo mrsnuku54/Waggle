@@ -17,5 +17,6 @@
     "allowImportingTsExtensions": true,
     "allowJs": true,
     "skipLibCheck": true
-  }
+  },
+  "exclude": ["supabase/functions"]
 }

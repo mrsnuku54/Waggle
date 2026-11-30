@@ -103,6 +103,10 @@ export function useRealtimeChat({ matchId }: UseRealtimeChatProps) {
   useEffect(() => {
     let active = true
     let channel: ReturnType<typeof supabase.channel> | null = null
+    let presenceInterval: number | undefined
+    let presenceSessionId: string | null = null
+    let presenceOwnerId: number | null = null
+    let visibilityHandler: (() => void) | null = null
     channelRef.current = null
     ownerIdRef.current = null
 
@@ -145,7 +149,51 @@ export function useRealtimeChat({ matchId }: UseRealtimeChatProps) {
       if (ownerError) throw ownerError
       if (!active) return
 
+      const stalePresenceBefore = new Date(Date.now() - 90_000).toISOString()
+      const { error: stalePresenceError } = await supabase
+        .from('chat_presence')
+        .delete()
+        .eq('owner_id', owner.id)
+        .lt('last_seen_at', stalePresenceBefore)
+      if (stalePresenceError) throw stalePresenceError
+      if (!active) return
+
       ownerIdRef.current = owner.id
+      presenceOwnerId = owner.id
+      presenceSessionId = crypto.randomUUID()
+
+      const updatePresence = async (isActive: boolean) => {
+        if (!presenceSessionId) return
+
+        const result = isActive
+          ? await supabase.from('chat_presence').upsert(
+              {
+                owner_id: owner.id,
+                match_id: matchId,
+                session_id: presenceSessionId,
+                last_seen_at: new Date().toISOString(),
+              },
+              { onConflict: 'owner_id,match_id,session_id' },
+            )
+          : await supabase
+              .from('chat_presence')
+              .delete()
+              .eq('owner_id', owner.id)
+              .eq('match_id', matchId)
+              .eq('session_id', presenceSessionId)
+
+        if (result.error && active) {
+          setChatError({
+            matchId,
+            message: `Could not update chat activity: ${result.error.message}`,
+          })
+        }
+      }
+
+      visibilityHandler = () => {
+        void updatePresence(document.visibilityState === 'visible')
+      }
+
       const newChannel = supabase.channel(`match:${matchId}:messages`, {
         config: { private: true },
       })
@@ -171,6 +219,29 @@ export function useRealtimeChat({ matchId }: UseRealtimeChatProps) {
 
           if (status === 'SUBSCRIBED') {
             setChatError({ matchId, message: null })
+            void supabase
+              .from('notifications')
+              .update({ read_at: new Date().toISOString() })
+              .eq('recipient_owner_id', owner.id)
+              .eq('match_id', matchId)
+              .is('read_at', null)
+              .then(({ error: notificationError }) => {
+                if (active && notificationError) {
+                  setChatError({
+                    matchId,
+                    message: `Could not mark chat notifications as read: ${notificationError.message}`,
+                  })
+                }
+              })
+            if (visibilityHandler) {
+              document.addEventListener('visibilitychange', visibilityHandler)
+              visibilityHandler()
+            }
+            if (presenceInterval === undefined) {
+              presenceInterval = window.setInterval(() => {
+                if (document.visibilityState === 'visible') void updatePresence(true)
+              }, 30_000)
+            }
             void loadHistory().catch((historyError: unknown) => {
               if (active) {
                 setChatError({
@@ -207,6 +278,21 @@ export function useRealtimeChat({ matchId }: UseRealtimeChatProps) {
       active = false
       ownerIdRef.current = null
       channelRef.current = null
+      if (presenceInterval !== undefined) window.clearInterval(presenceInterval)
+      if (visibilityHandler) {
+        document.removeEventListener('visibilitychange', visibilityHandler)
+      }
+      if (presenceSessionId && presenceOwnerId !== null) {
+        void supabase
+          .from('chat_presence')
+          .delete()
+          .eq('owner_id', presenceOwnerId)
+          .eq('match_id', matchId)
+          .eq('session_id', presenceSessionId)
+          .then(({ error: presenceError }) => {
+            if (presenceError) console.error('Could not clear chat activity:', presenceError)
+          })
+      }
       if (channel) void supabase.removeChannel(channel)
     }
   }, [matchId])
