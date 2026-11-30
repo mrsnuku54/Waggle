@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link } from 'react-router'
 import { Owner } from '../../models/owners'
 import { Pet } from '../../models/pets'
@@ -12,6 +13,8 @@ const buttonClass = 'rounded-md bg-gray-900 px-4 py-2 font-semibold text-white h
 const linkClass = 'rounded-md border border-gray-900 px-4 py-2 font-semibold hover:bg-gray-100'
 
 function HomeView({ owner, pets }: Props) {
+	const [selectedPetId, setSelectedPetId] = useState<number | undefined>(undefined)
+
 	if (!owner) {
 		return (
 			<section className="mx-auto flex max-w-3xl flex-col items-center gap-6 p-6 text-center">
@@ -30,34 +33,50 @@ function HomeView({ owner, pets }: Props) {
 		)
 	}
 
+	const pet = pets.find((myPet) => myPet.id === selectedPetId) ?? pets[0]
+
 	return (
 		<section className="mx-auto flex max-w-3xl flex-col gap-6 p-6">
 			<h1 className="text-3xl font-bold">Welcome, {owner.name}</h1>
 
-					{pets.length > 0 ? (
+			{pet ? (
 				<>
 					<h2 className="text-2xl font-bold">Your pets</h2>
-					<ul className="flex flex-col gap-6">
-						{pets.map((pet) => (
-							<li key={pet.id} className="flex flex-col gap-3">
-								<PetCard pet={pet} />
-								<Link to={`/pets/${pet.id}/edit`} className={linkClass + ' self-start'}>
-									Edit {pet.name}
-								</Link>
-							</li>
-						))}
-					</ul>
 
-					<Link to="/pets/new" className={buttonClass + ' self-start'}>
-						Add another pet
-					</Link>
+					{pets.length > 1 && (
+						<div className="flex items-center gap-2">
+							<label htmlFor="choose-pet" className="font-semibold">Choose a pet</label>
+							<select
+								id="choose-pet"
+								value={pet.id}
+								onChange={(e) => setSelectedPetId(Number(e.target.value))}
+								className="rounded-md border border-gray-300 px-3 py-2"
+							>
+								{pets.map((myPet) => (
+									<option key={myPet.id} value={myPet.id}>
+										{myPet.name}
+									</option>
+								))}
+							</select>
+						</div>
+					)}
+
+					<PetCard pet={pet} />
+
+					<div className="flex flex-wrap gap-4">
+						<Link to={`/pets/${pet.id}/edit`} className={linkClass}>
+							Edit {pet.name}
+						</Link>
+						<Link to="/pets/new" className={buttonClass}>
+							Add another pet
+						</Link>
+					</div>
 				</>
 			) : (
 				<Link to="/pets/new" className={buttonClass + ' self-start'}>
 					Create your pet profile
 				</Link>
 			)}
-			 
 		</section>
 	)
 }
