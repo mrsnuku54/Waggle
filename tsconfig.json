@@ -8,6 +8,10 @@
     "noEmit": true,
     "isolatedModules": true, 
     "esModuleInterop": true,
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./client/*"]
+    },
     "forceConsistentCasingInFileNames": true,
     "strict": true,
     "allowImportingTsExtensions": true,
