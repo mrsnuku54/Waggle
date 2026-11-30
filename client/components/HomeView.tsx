@@ -30,19 +30,28 @@ function HomeView({ owner, pets }: Props) {
 		)
 	}
 
-	const pet = pets[0]
-
 	return (
 		<section className="mx-auto flex max-w-3xl flex-col gap-6 p-6">
 			<h1 className="text-3xl font-bold">Welcome, {owner.name}</h1>
 
-			{pet ? (
+			{pets.length > 0 ? (
 				<>
-					<PetCard pet={pet} />
+					<h2 className="text-2xl font-bold">Your pets</h2>
+					<ul className="flex flex-col gap-6">
+						{pets.map((pet) => (
+							<li key={pet.id} className="flex flex-col gap-3">
+								<PetCard pet={pet} />
+								<Link to={`/pets/${pet.id}/edit`} className={linkClass + ' self-start'}>
+									Edit {pet.name}
+								</Link>
+							</li>
+						))}
+					</ul>
+
 					<nav aria-label="Main" className="flex flex-wrap gap-4">
 						<Link to="/browse" className={buttonClass}>Browse</Link>
 						<Link to="/matches" className={linkClass}>Matches</Link>
-						<Link to={`/pets/${pet.id}/edit`} className={linkClass}>Edit pet</Link>
+						<Link to="/pets/new" className={linkClass}>Add another pet</Link>
 					</nav>
 				</>
 			) : (
