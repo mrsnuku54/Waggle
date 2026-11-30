@@ -1,5 +1,4 @@
 // @vitest-environment jsdom
-// @vitest-environment jsdom
 import { describe, it, expect, afterEach } from 'vitest'
 import { render, screen, cleanup } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
@@ -39,6 +38,6 @@ describe('HomeView', () => {
 
 		expect(screen.getByText('Welcome, Sam')).toBeTruthy()
 		expect(screen.getByText('Max')).toBeTruthy()
-		expect(screen.getByRole('link', { name: 'Edit pet' }).getAttribute('href')).toBe('/pets/1/edit')
+		expect(screen.getByRole('link', { name: `Edit ${samplePets[0].name}` }).getAttribute('href')).toBe('/pets/1/edit')
 	})
 })
