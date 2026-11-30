@@ -3,7 +3,7 @@ import { describe, it, expect, afterEach } from 'vitest'
 import { render, screen, cleanup } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import HomeView from './HomeView'
-import { sampleOwner, samplePets } from '../data/sampleData'
+import { sampleOwner, samplePets, sampleBrowsePets } from '../data/sampleData'
 import { Owner } from '../../models/owners'
 import { Pet } from '../../models/pets'
 
@@ -38,6 +38,16 @@ describe('HomeView', () => {
 
 		expect(screen.getByText('Welcome, Sam')).toBeTruthy()
 		expect(screen.getByText('Max')).toBeTruthy()
-		expect(screen.getByRole('link', { name: `Edit ${samplePets[0].name}` }).getAttribute('href')).toBe('/pets/1/edit')
+		expect(
+			screen.getByRole('link', { name: `Edit ${samplePets[0].name}` }).getAttribute('href'),
+		).toBe('/pets/1/edit')
+	})
+
+	it('shows every pet when the owner has more than one', () => {
+		renderHome(sampleOwner, [samplePets[0], sampleBrowsePets[1]])
+
+		expect(screen.getByRole('link', { name: 'Edit Max' })).toBeTruthy()
+		expect(screen.getByRole('link', { name: 'Edit Biscuit' })).toBeTruthy()
+		expect(screen.getByRole('link', { name: 'Add another pet' })).toBeTruthy()
 	})
 })
