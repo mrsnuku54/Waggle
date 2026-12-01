@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { cleanup, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import Matches from './Matches'
 import { useOwner } from '../hooks/useOwner'
@@ -56,6 +56,29 @@ describe('Matches page', () => {
 
 		expect(screen.getByRole('heading', { name: 'Your matches' })).toBeTruthy()
 		expect(screen.getByText('Luna')).toBeTruthy()
+	})
+
+	it('loads matches for the selected pet', () => {
+		const secondPet = { ...samplePets[0], id: 5, name: 'Mittens' }
+		vi.mocked(useMyPets).mockReturnValue({
+			data: [...samplePets, secondPet],
+			isPending: false,
+			isError: false,
+		} as ReturnType<typeof useMyPets>)
+		vi.mocked(useMatches).mockReturnValue({
+			data: [],
+			isPending: false,
+			isError: false,
+		} as ReturnType<typeof useMatches>)
+
+		renderMatches()
+
+		fireEvent.change(screen.getByLabelText('Show matches for'), {
+			target: { value: '5' },
+		})
+
+		expect(vi.mocked(useMatches)).toHaveBeenLastCalledWith([5])
+		expect(screen.getByText('No matches yet. Keep browsing!')).toBeTruthy()
 	})
 
 	it('shows an empty state when there are no matches', () => {

@@ -84,6 +84,49 @@ describe('Browse page', () => {
     expect(screen.getByRole('button', { name: 'Pass on Luna' })).toBeTruthy()
   })
 
+  it('lets me choose which of my pets to swipe as', async () => {
+    const secondPet = { ...samplePets[0], id: 5, name: 'Mittens' }
+    vi.mocked(useMyPets).mockReturnValue({
+      data: [...samplePets, secondPet],
+      isPending: false,
+      isError: false,
+    } as ReturnType<typeof useMyPets>)
+
+    renderBrowse()
+
+    fireEvent.change(screen.getByLabelText('Choose which pet to swipe as'), {
+      target: { value: '5' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: 'Like Luna' }))
+
+    await waitFor(() => expect(addSwipe).toHaveBeenCalled())
+    expect(vi.mocked(addSwipe).mock.calls[0][0]).toEqual({
+      swiper_pet_id: 5,
+      swiped_pet_id: 2,
+      liked: true,
+    })
+  })
+
+  it('keeps the pet selector available when there are no more profiles', () => {
+    vi.mocked(useMyPets).mockReturnValue({
+      data: [...samplePets, { ...samplePets[0], id: 5, name: 'Mittens' }],
+      isPending: false,
+      isError: false,
+    } as ReturnType<typeof useMyPets>)
+    vi.mocked(useBrowsePets).mockReturnValue({
+      data: [],
+      isPending: false,
+      isError: false,
+    } as ReturnType<typeof useBrowsePets>)
+
+    renderBrowse()
+
+    expect(screen.getByText('No more pets in your location')).toBeTruthy()
+    expect(
+      screen.getByLabelText('Choose which pet to swipe as'),
+    ).toBeTruthy()
+  })
+
   it('asks the owner to set a location before browsing', () => {
     vi.mocked(useOwner).mockReturnValue({
       data: { ...sampleOwner, location: null },
