@@ -1,6 +1,6 @@
-@import "tailwindcss";
-@import "tw-animate-css";
-@import "@fontsource-variable/geist";
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import '@fontsource-variable/geist';
 
 @custom-variant dark (&:is(.dark *));
 
@@ -59,8 +59,9 @@ body {
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
+  --primary: oklch(0.51 0.23 293);
   --primary-foreground: oklch(0.985 0 0);
+  --ring: oklch(0.6 0.2 293);
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
   --muted: oklch(0.97 0 0);
@@ -131,4 +132,30 @@ body {
   html {
     @apply font-sans;
   }
+}
+
+.pet-card-glow {
+  box-shadow: 0 0 24px 6px rgba(251, 191, 36, 0.55);
+}
+
+@keyframes pet-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 14px 3px rgba(251, 191, 36, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 30px 9px rgba(251, 191, 36, 0.85);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pet-card-glow {
+    animation: pet-glow 2.5s ease-in-out infinite;
+  }
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #faf5ff 0%, #ede9fe 45%, #ddd6fe 100%);
+  background-attachment: fixed;
 }

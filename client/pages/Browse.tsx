@@ -13,13 +13,14 @@ function Browse() {
   const myPet = myPets.data?.[0]
   const petsQuery = useBrowsePets(owner.data?.id, myPet?.id)
   const [index, setIndex] = useState(0)
+  const [cardKey, setCardKey] = useState(0)
   const addSwipe = useAddSwipe()
 
   const pets = petsQuery.data ?? []
   const pet = pets[index]
 
   function handleSwipe(liked: boolean) {
-    if (!pet || !myPet) return
+    if (!pet || !myPet || addSwipe.isPending) return
 
     addSwipe.mutate(
       {
@@ -27,7 +28,10 @@ function Browse() {
         swiped_pet_id: pet.id,
         liked,
       },
-      { onSuccess: () => setIndex((currentIndex) => currentIndex + 1) },
+      {
+        onSuccess: () => setIndex((currentIndex) => currentIndex + 1),
+        onError: () => setCardKey((key) => key + 1),
+      },
     )
   }
 
@@ -36,7 +40,9 @@ function Browse() {
   }
 
   if (owner.isError) {
-    return <p role="alert">Could not load your profile: {owner.error.message}</p>
+    return (
+      <p role="alert">Could not load your profile: {owner.error.message}</p>
+    )
   }
 
   if (!owner.data) {
@@ -72,7 +78,9 @@ function Browse() {
   }
 
   if (petsQuery.isError) {
-    return <p role="alert">Could not load pets nearby: {petsQuery.error.message}</p>
+    return (
+      <p role="alert">Could not load pets nearby: {petsQuery.error.message}</p>
+    )
   }
 
   if (!pet) {
@@ -85,24 +93,38 @@ function Browse() {
   }
 
   return (
-    <section className="browse">
-      <h1>Browse</h1>
-      <p className="browse-count">
+    <section className="browse flex min-h-[70vh] flex-col items-center justify-center gap-4">
+      <h1 className="text-3xl font-bold text-slate-900">Browse</h1>
+      <p className="text-sm text-slate-700">
         {index + 1} of {pets.length}
       </p>
 
       {addSwipe.isError && (
-        <p role="alert">Could not save your last swipe: {addSwipe.error.message}</p>
+        <p role="alert" className="text-sm font-medium text-red-700">
+          Could not save your last swipe: {addSwipe.error.message}
+        </p>
       )}
 
-      <BrowseCard key={pet.id} pet={pet} />
-
-      <SwipeButtons
-        petName={pet.name}
-        onLike={() => handleSwipe(true)}
-        onPass={() => handleSwipe(false)}
-        disabled={addSwipe.isPending}
+      <BrowseCard
+        key={`${pet.id}-${cardKey}`}
+        pet={pet}
+        onSwipe={handleSwipe}
       />
+
+      <p className="max-w-xs text-center text-sm italic text-slate-700">
+        Drag the card right to like or left to pass. On a keyboard, press → to
+        like and ← to pass. Click the card to flip it.
+      </p>
+
+      {/* Hidden unless focused: a swipe alternative for screen readers and keyboards */}
+      <div className="sr-only focus-within:not-sr-only">
+        <SwipeButtons
+          petName={pet.name}
+          onLike={() => handleSwipe(true)}
+          onPass={() => handleSwipe(false)}
+          disabled={addSwipe.isPending}
+        />
+      </div>
     </section>
   )
 }

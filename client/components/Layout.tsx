@@ -4,43 +4,43 @@ import Nav from './Nav'
 import { supabase } from '../../supabase'
 
 function Layout() {
-	const navigate = useNavigate()
-	const [isLoggedIn, setIsLoggedIn] = useState(false)
-	const [logoutError, setLogoutError] = useState('')
+  const navigate = useNavigate()
+  const [isLoggedIn, setIsLoggedIn] = useState(false)
+  const [logoutError, setLogoutError] = useState('')
 
-	useEffect(() => {
-		const {
-			data: { subscription },
-		} = supabase.auth.onAuthStateChange((_event, session) => {
-			setIsLoggedIn(!!session)
-		})
+  useEffect(() => {
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      setIsLoggedIn(!!session)
+    })
 
-		return () => subscription.unsubscribe()
-	}, [])
+    return () => subscription.unsubscribe()
+  }, [])
 
-	async function handleLogout() {
-		setLogoutError('')
-		const { error } = await supabase.auth.signOut()
+  async function handleLogout() {
+    setLogoutError('')
+    const { error } = await supabase.auth.signOut()
 
-		if (error) {
-			setLogoutError(error.message)
-			return
-		}
+    if (error) {
+      setLogoutError(error.message)
+      return
+    }
 
-		navigate('/login')
-	}
+    navigate('/login')
+  }
 
-	return (
-		<>
-			<header>
-				{logoutError && <p role="alert">{logoutError}</p>}
-				<Nav isLoggedIn={isLoggedIn} onLogout={handleLogout} />
-			</header>
-			<main>
-				<Outlet />
-			</main>
-		</>
-	)
+  return (
+    <div className="min-h-screen bg-[linear-gradient(135deg,#e9d5ff_0%,#c4b5fd_50%,#a78bfa_100%)] text-slate-900">
+      <header>
+        {logoutError && <p role="alert">{logoutError}</p>}
+        <Nav isLoggedIn={isLoggedIn} onLogout={handleLogout} />
+      </header>
+      <main>
+        <Outlet />
+      </main>
+    </div>
+  )
 }
 
 export default Layout
