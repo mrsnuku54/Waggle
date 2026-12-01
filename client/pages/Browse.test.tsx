@@ -43,38 +43,18 @@ function renderBrowse() {
     defaultOptions: { mutations: { retry: false } },
   })
 
-	return render(
-		<QueryClientProvider client={queryClient}>
-			<MemoryRouter>
-				<Browse />
-			</MemoryRouter>
-		</QueryClientProvider>,
-	)
   return render(
     <QueryClientProvider client={queryClient}>
-      <Browse />
+      <MemoryRouter>
+        <Browse />
+      </MemoryRouter>
     </QueryClientProvider>,
   )
 }
 
 beforeEach(() => {
-	vi.mocked(useOwner).mockReturnValue({
-		data: { ...sampleOwner, location: 'Auckland' },
-		isPending: false,
-		isError: false,
-	} as ReturnType<typeof useOwner>)
-	vi.mocked(useMyPets).mockReturnValue({
-		data: samplePets,
-		isPending: false,
-		isError: false,
-	} as ReturnType<typeof useMyPets>)
-	vi.mocked(useBrowsePets).mockReturnValue({
-		data: sampleBrowsePets,
-		isPending: false,
-		isError: false,
-	} as ReturnType<typeof useBrowsePets>)
   vi.mocked(useOwner).mockReturnValue({
-    data: sampleOwner,
+    data: { ...sampleOwner, location: 'Auckland' },
     isPending: false,
     isError: false,
   } as ReturnType<typeof useOwner>)
@@ -99,29 +79,31 @@ describe('Browse page', () => {
   it('shows Like and Pass buttons for the first pet', () => {
     renderBrowse()
 
-		expect(screen.getByAltText('Luna')).toBeTruthy()
-		expect(screen.getByRole('button', { name: 'Like Luna' })).toBeTruthy()
-		expect(screen.getByRole('button', { name: 'Pass on Luna' })).toBeTruthy()
-	})
-
-	it('asks the owner to set a location before browsing', () => {
-		vi.mocked(useOwner).mockReturnValue({
-			data: { ...sampleOwner, location: null },
-			isPending: false,
-			isError: false,
-		} as ReturnType<typeof useOwner>)
-
-		renderBrowse()
-
-		expect(screen.getByText('Choose your location before browsing pets in your region.')).toBeTruthy()
-		expect(screen.getByRole('link', { name: 'Set your location' }).getAttribute('href')).toBe(
-			'/settings',
-		)
-		expect(screen.queryByAltText('Luna')).toBeNull()
-	})
     expect(screen.getByAltText('Luna')).toBeTruthy()
     expect(screen.getByRole('button', { name: 'Like Luna' })).toBeTruthy()
     expect(screen.getByRole('button', { name: 'Pass on Luna' })).toBeTruthy()
+  })
+
+  it('asks the owner to set a location before browsing', () => {
+    vi.mocked(useOwner).mockReturnValue({
+      data: { ...sampleOwner, location: null },
+      isPending: false,
+      isError: false,
+    } as ReturnType<typeof useOwner>)
+
+    renderBrowse()
+
+    expect(
+      screen.getByText(
+        'Choose your location before browsing pets in your region.',
+      ),
+    ).toBeTruthy()
+    expect(
+      screen
+        .getByRole('link', { name: 'Set your location' })
+        .getAttribute('href'),
+    ).toBe('/settings')
+    expect(screen.queryByAltText('Luna')).toBeNull()
   })
 
   it('clicking Like calls the API with liked: true and moves on', async () => {
@@ -149,8 +131,8 @@ describe('Browse page', () => {
     )
   })
 
-	it("shows no more pets in the owner's location after the last pet", async () => {
-		renderBrowse()
+  it("shows no more pets in the owner's location after the last pet", async () => {
+    renderBrowse()
 
     fireEvent.click(screen.getByRole('button', { name: 'Pass on Luna' }))
     await waitFor(() =>
@@ -166,10 +148,8 @@ describe('Browse page', () => {
     )
     fireEvent.click(screen.getByRole('button', { name: 'Pass on Pippa' }))
 
-		await waitFor(() => expect(screen.getByText('No more pets in your location')).toBeTruthy())
-	})
     await waitFor(() =>
-      expect(screen.getByText('No more pets nearby')).toBeTruthy(),
+      expect(screen.getByText('No more pets in your location')).toBeTruthy(),
     )
   })
 
