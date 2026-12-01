@@ -82,7 +82,7 @@ function HomeView({ owner, pets }: Props) {
           <BrowseCard key={pet.id} pet={pet} />
 
           <p className="max-w-xs text-sm italic text-slate-800">
-            Click the card to flip it and see {pet.name}'s details.
+            Click the card to flip it and see {pet.name} details.
           </p>
 
           <div className="flex flex-wrap justify-center gap-4">
