@@ -29,6 +29,7 @@
     "express": "^4.22.1",
     "knex": "^2.5.1",
     "lucide-react": "^1.84.0",
+    "motion": "^14.14.0",
     "radix-ui": "^1.8.1",
     "sqlite3": "^5.1.7",
     "superagent": "^10.2.2",
