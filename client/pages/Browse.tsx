@@ -55,6 +55,16 @@ function Browse() {
     )
   }
 
+  if (!owner.data.location) {
+    return (
+      <section className="browse">
+        <h1>Browse</h1>
+        <p>Choose your location before browsing pets in your region.</p>
+        <Link to="/settings">Set your location</Link>
+      </section>
+    )
+  }
+
   if (myPets.isPending) {
     return <p role="status">Loading your pets...</p>
   }
@@ -87,7 +97,7 @@ function Browse() {
     return (
       <section className="browse">
         <h1>Browse</h1>
-        <p role="status">No more pets nearby</p>
+        <p role="status">No more pets in your location</p>
       </section>
     )
   }

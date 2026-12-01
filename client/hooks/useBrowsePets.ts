@@ -8,7 +8,7 @@ export function useBrowsePets(ownerId: number | undefined, swiperPetId: number |
       if (ownerId === undefined || swiperPetId === undefined) {
         throw new Error('Owner and pet IDs are required to browse pets.')
       }
-      return getBrowsePets(ownerId, swiperPetId)
+      return getBrowsePets(swiperPetId)
     },
     enabled: ownerId !== undefined && swiperPetId !== undefined,
   })

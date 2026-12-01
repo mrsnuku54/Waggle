@@ -54,5 +54,14 @@ Push requires HTTPS in production (localhost is allowed for development) and
 works only after each user opts in on each browser/device. The in-app
 notification list remains available without push permission.
 
+## Browse pets by location
+
+Browse uses the signed-in owner's saved location to show only pets whose
+owners have the same location. To enable the protected server-side filtering,
+run [`supabase/browse-location.sql`](./supabase/browse-location.sql) once in
+the Supabase SQL Editor. It creates a narrowly scoped RPC function and does not
+alter existing tables or RLS policies. Users need a saved location in Settings
+before Browse can return pets.
+
 ---
 [Provide feedback on this repo](https://docs.google.com/forms/d/e/1FAIpQLSfw4FGdWkLwMLlUaNQ8FtP2CTJdGDUv6Xoxrh19zIrJSkvT4Q/viewform?usp=pp_url&entry.1958421517=boilerplate-fullstack)

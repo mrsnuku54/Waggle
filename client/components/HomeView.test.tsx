@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, it, expect, afterEach } from 'vitest'
-import { render, screen, cleanup } from '@testing-library/react'
+import { render, screen, cleanup, fireEvent } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import HomeView from './HomeView'
 import { sampleOwner, samplePets, sampleBrowsePets } from '../data/sampleData'
@@ -43,11 +43,18 @@ describe('HomeView', () => {
 		).toBe('/pets/1/edit')
 	})
 
-	it('shows every pet when the owner has more than one', () => {
+	it('lets the owner choose which pet to show when they have more than one', () => {
 		renderHome(sampleOwner, [samplePets[0], sampleBrowsePets[1]])
 
 		expect(screen.getByRole('link', { name: 'Edit Max' })).toBeTruthy()
+		expect(screen.queryByRole('link', { name: 'Edit Biscuit' })).toBeNull()
+
+		fireEvent.change(screen.getByLabelText('Choose a pet'), {
+			target: { value: String(sampleBrowsePets[1].id) },
+		})
+
 		expect(screen.getByRole('link', { name: 'Edit Biscuit' })).toBeTruthy()
+		expect(screen.queryByRole('link', { name: 'Edit Max' })).toBeNull()
 		expect(screen.getByRole('link', { name: 'Add another pet' })).toBeTruthy()
 	})
 })
