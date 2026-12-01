@@ -55,16 +55,6 @@ function Browse() {
     )
   }
 
-  if (!owner.data.location) {
-    return (
-      <section className="browse">
-        <h1>Browse</h1>
-        <p>Choose your location before browsing pets in your region.</p>
-        <Link to="/settings">Set your location</Link>
-      </section>
-    )
-  }
-
   if (myPets.isPending) {
     return <p role="status">Loading your pets...</p>
   }
@@ -93,20 +83,15 @@ function Browse() {
     )
   }
 
-  if (!pet) {
-    return (
-      <section className="browse">
-        <h1>Browse</h1>
-        <p role="status">No more pets in your location</p>
-      </section>
-    )
-  }
+  const noMorePets = !pet
+  const isLastCard = Boolean(pet) && index === pets.length - 1
+  const showLabel = noMorePets || isLastCard
 
   return (
     <section className="browse flex min-h-[70vh] flex-col items-center justify-center gap-4">
       <h1 className="text-3xl font-bold text-slate-900">Browse</h1>
-      <p className="text-sm text-slate-700">
-        {index + 1} of {pets.length}
+      <p className="text-sm text-slate-800">
+        {pet ? `${index + 1} of ${pets.length}` : 'All caught up'}
       </p>
 
       {addSwipe.isError && (
@@ -115,26 +100,51 @@ function Browse() {
         </p>
       )}
 
-      <BrowseCard
-        key={`${pet.id}-${cardKey}`}
-        pet={pet}
-        onSwipe={handleSwipe}
-      />
+      {/* The slot is card-sized. The label sits behind the last card. */}
+      <div className="relative mx-auto aspect-[5/7] w-64 max-w-[80vw]">
+        {showLabel && (
+          <div
+            role={noMorePets ? 'status' : undefined}
+            aria-hidden={noMorePets ? undefined : true}
+            className="absolute inset-3 z-0 flex flex-col items-center justify-center gap-3 rounded-3xl border-4 border-dashed border-violet-400 bg-white/60 p-4 text-center shadow-inner"
+          >
+            <span aria-hidden="true" className="text-5xl">
+              🐾
+            </span>
+            <p className="text-2xl font-bold leading-tight text-slate-900">
+              No more pets in your location
+            </p>
+          </div>
+        )}
 
-      <p className="max-w-xs text-center text-sm italic text-slate-700">
-        Drag the card right to like or left to pass. On a keyboard, press → to
-        like and ← to pass. Click the card to flip it.
+        {pet && (
+          <div className="relative z-10">
+            <BrowseCard
+              key={`${pet.id}-${cardKey}`}
+              pet={pet}
+              onSwipe={handleSwipe}
+            />
+          </div>
+        )}
+      </div>
+
+      <p className="min-h-[3.75rem] max-w-xs text-center text-sm italic text-slate-800">
+        {pet
+          ? 'Drag the card right to like or left to pass. On a keyboard, press → to like and ← to pass. Click the card to flip it.'
+          : 'Check back soon for new friends.'}
       </p>
 
       {/* Hidden unless focused: a swipe alternative for screen readers and keyboards */}
-      <div className="sr-only focus-within:not-sr-only">
-        <SwipeButtons
-          petName={pet.name}
-          onLike={() => handleSwipe(true)}
-          onPass={() => handleSwipe(false)}
-          disabled={addSwipe.isPending}
-        />
-      </div>
+      {pet && (
+        <div className="sr-only focus-within:not-sr-only">
+          <SwipeButtons
+            petName={pet.name}
+            onLike={() => handleSwipe(true)}
+            onPass={() => handleSwipe(false)}
+            disabled={addSwipe.isPending}
+          />
+        </div>
+      )}
     </section>
   )
 }
