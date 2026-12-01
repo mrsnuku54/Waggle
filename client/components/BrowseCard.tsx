@@ -16,7 +16,8 @@ import { Pet } from '../../models/pets'
 
 interface Props {
   pet: Pet
-  onSwipe: (liked: boolean) => void
+  // Leave this out for a display-only card (no dragging, stamps or arrow keys)
+  onSwipe?: (liked: boolean) => void
 }
 
 const SWIPE_DISTANCE = 120 // px you must drag before it counts as a swipe
@@ -35,6 +36,7 @@ function show(value: string | number | null | undefined) {
 }
 
 function BrowseCard({ pet, onSwipe }: Props) {
+  const swipeable = Boolean(onSwipe)
   const [flipped, setFlipped] = useState(false)
   const reduceMotion = useReducedMotion()
 
@@ -56,7 +58,7 @@ function BrowseCard({ pet, onSwipe }: Props) {
 
   const flyOff = useCallback(
     (liked: boolean) => {
-      if (leaving.current) return
+      if (!onSwipe || leaving.current) return
       leaving.current = true
       animate(x, liked ? 700 : -700, {
         duration: reduceMotion ? 0 : 0.3,
@@ -67,8 +69,10 @@ function BrowseCard({ pet, onSwipe }: Props) {
     [onSwipe, reduceMotion, x],
   )
 
-  // Arrow keys: right = like, left = pass
+  // Arrow keys: right = like, left = pass (only on swipeable cards)
   useEffect(() => {
+    if (!swipeable) return
+
     function handleKey(e: KeyboardEvent) {
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
       const target = e.target as HTMLElement
@@ -79,7 +83,7 @@ function BrowseCard({ pet, onSwipe }: Props) {
     }
     window.addEventListener('keydown', handleKey)
     return () => window.removeEventListener('keydown', handleKey)
-  }, [flyOff])
+  }, [swipeable, flyOff])
 
   function handleDragEnd(_: unknown, info: PanInfo) {
     dragging.current = false
@@ -144,9 +148,13 @@ function BrowseCard({ pet, onSwipe }: Props) {
       tabIndex={0}
       aria-pressed={flipped}
       aria-label={`${pet.name}. Press Enter to flip the card.`}
-      className="relative mx-auto aspect-[5/7] w-64 max-w-[80vw] cursor-grab touch-pan-y select-none rounded-2xl outline-none focus-visible:ring-4 focus-visible:ring-sky-400 active:cursor-grabbing"
+      className={`relative mx-auto aspect-[5/7] w-64 max-w-[80vw] select-none rounded-2xl outline-none focus-visible:ring-4 focus-visible:ring-sky-400 ${
+        swipeable
+          ? 'cursor-grab touch-pan-y active:cursor-grabbing'
+          : 'cursor-pointer'
+      }`}
       style={{ x, rotate: swipeRotate }}
-      drag="x"
+      drag={swipeable ? 'x' : false}
       dragMomentum={false}
       onDragStart={() => {
         dragging.current = true
@@ -216,21 +224,25 @@ function BrowseCard({ pet, onSwipe }: Props) {
         </motion.div>
       </motion.div>
 
-      {/* LIKE / PASS stamps */}
-      <motion.span
-        aria-hidden="true"
-        style={{ opacity: likeOpacity }}
-        className="pointer-events-none absolute left-3 top-14 z-10 -rotate-12 rounded-md border-4 border-emerald-400 bg-white/70 px-2 py-1 text-2xl font-bold tracking-widest text-emerald-500"
-      >
-        LIKE
-      </motion.span>
-      <motion.span
-        aria-hidden="true"
-        style={{ opacity: passOpacity }}
-        className="pointer-events-none absolute right-3 top-14 z-10 rotate-12 rounded-md border-4 border-rose-400 bg-white/70 px-2 py-1 text-2xl font-bold tracking-widest text-rose-500"
-      >
-        PASS
-      </motion.span>
+      {/* LIKE / PASS stamps (swipeable cards only) */}
+      {swipeable && (
+        <>
+          <motion.span
+            aria-hidden="true"
+            style={{ opacity: likeOpacity }}
+            className="pointer-events-none absolute left-3 top-14 z-10 -rotate-12 rounded-md border-4 border-emerald-400 bg-white/70 px-2 py-1 text-2xl font-bold tracking-widest text-emerald-500"
+          >
+            LIKE
+          </motion.span>
+          <motion.span
+            aria-hidden="true"
+            style={{ opacity: passOpacity }}
+            className="pointer-events-none absolute right-3 top-14 z-10 rotate-12 rounded-md border-4 border-rose-400 bg-white/70 px-2 py-1 text-2xl font-bold tracking-widest text-rose-500"
+          >
+            PASS
+          </motion.span>
+        </>
+      )}
     </motion.div>
   )
 }
