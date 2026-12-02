@@ -3,6 +3,7 @@ import waggleBg from '../assets/photoWithNoWaggle.png'
 import LocationForm from '../components/LocationForm'
 import { useOwner } from '../hooks/useOwner'
 import { useUpdateLocation } from '../hooks/useUpdateLocation'
+import LovePotionBackground from '../components/LovePotionBackground'
 
 function Settings() {
   const updateLocation = useUpdateLocation()
@@ -26,6 +27,7 @@ function Settings() {
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 z-0 bg-slate-950/55 backdrop-blur-[1px]"
       />
+      <LovePotionBackground layerClass="z-[1]" />
 
       {/* Dark translucent glass container with golden glow */}
       <div className="relative z-20 w-full max-w-lg">
