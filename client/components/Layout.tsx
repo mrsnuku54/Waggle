@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Outlet, useLocation, useNavigate } from 'react-router'
 import Nav from './Nav'
 import { supabase } from '../../supabase'
-import waggleBackground from '../assets/waggle-background.png'
+import waggleBackground from '../assets/waggle-logo.png'
 
 function Layout() {
   const navigate = useNavigate()
