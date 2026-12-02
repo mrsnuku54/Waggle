@@ -51,7 +51,7 @@ function HomeView({ owner, pets }: Props) {
     <section className="relative z-10 mx-auto flex max-w-3xl flex-col items-center gap-5 p-6 text-center">
       <LovePotionBackground />
 
-      <h1 className="text-4xl font-bold text-[#0ea5ff]">
+        <h1 className="text-4xl font-bold text-[#0ea5ff] [text-shadow:-2px_-2px_0_#fff,2px_-2px_0_#fff,-2px_2px_0_#fff,2px_2px_0_#fff,0_-2px_0_#fff,0_2px_0_#fff,-2px_0_0_#fff,2px_0_0_#fff]">
         Nau Mai, Haere Mai, {owner.name}
       </h1>
       <div
@@ -88,7 +88,7 @@ function HomeView({ owner, pets }: Props) {
             </div>
           )}
 
-          <div className="my-24 scale-150">
+          <div className="mt-36 mb-36 scale-150">
             <BrowseCard key={pet.id} pet={pet} />
           </div>
 
