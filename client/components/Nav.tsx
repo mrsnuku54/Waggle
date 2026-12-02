@@ -1,6 +1,5 @@
 import { Link, NavLink } from 'react-router'
 import NotificationNavLink from './NotificationNavLink'
-
 interface Props {
   isLoggedIn: boolean
   onLogout: () => void

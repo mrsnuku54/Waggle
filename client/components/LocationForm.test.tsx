@@ -11,7 +11,7 @@ describe('LocationForm', () => {
 	it('renders a labelled location dropdown with the available regions and privacy note', () => {
 		render(<LocationForm initialLocation="" onSubmit={vi.fn()} />)
 
-		const locationSelect = screen.getByLabelText('Location') as HTMLSelectElement
+		const locationSelect = screen.getByLabelText('Location:') as HTMLSelectElement
 		expect(locationSelect.tagName).toBe('SELECT')
 		expect(Array.from(locationSelect.options).map((option) => option.textContent)).toEqual([
 			'Choose a location',
@@ -31,7 +31,7 @@ describe('LocationForm', () => {
 	it('preserves a previously saved location that is not one of the new regions', () => {
 		render(<LocationForm initialLocation="Hāwera" onSubmit={vi.fn()} />)
 
-		const locationSelect = screen.getByLabelText('Location') as HTMLSelectElement
+		const locationSelect = screen.getByLabelText('Location:') as HTMLSelectElement
 		expect(locationSelect.value).toBe('Hāwera')
 		expect(screen.getByRole('option', { name: 'Hāwera (current)' })).toBeTruthy()
 	})
@@ -50,7 +50,7 @@ describe('LocationForm', () => {
 		const onSubmit = vi.fn()
 		render(<LocationForm initialLocation="" onSubmit={onSubmit} />)
 
-		fireEvent.change(screen.getByLabelText('Location'), { target: { value: 'Waikato' } })
+		fireEvent.change(screen.getByLabelText('Location:'), { target: { value: 'Waikato' } })
 		fireEvent.click(screen.getByRole('button', { name: 'Save location' }))
 
 		expect(onSubmit).toHaveBeenCalledWith('Waikato')

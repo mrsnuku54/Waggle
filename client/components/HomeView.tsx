@@ -48,13 +48,17 @@ function HomeView({ owner, pets }: Props) {
 
   return (
     <section className="mx-auto flex max-w-3xl flex-col items-center gap-5 p-6 text-center">
-      <h1 className="text-3xl font-bold text-slate-900">
+      <h1 className="text-4xl font-bold text-slate-950">
         Welcome, {owner.name}
       </h1>
+      <div
+        aria-hidden="true"
+        className="h-1 w-56 rounded-full bg-gradient-to-r from-transparent via-violet-300 to-transparent"
+      />
 
       {pet ? (
         <>
-          <h2 className="text-xl font-semibold text-slate-800">Your pets</h2>
+          <h2 className="text-xl font-semibold text-slate-900">Your pets</h2>
 
           {pets.length > 1 && (
             <div className="flex items-center gap-2">
@@ -68,7 +72,7 @@ function HomeView({ owner, pets }: Props) {
                 id="choose-pet"
                 value={pet.id}
                 onChange={(e) => setSelectedPetId(Number(e.target.value))}
-                className="rounded-full border-2 border-violet-300 bg-white/80 px-4 py-2 text-slate-900"
+               className="rounded-full border-2 border-violet-300 bg-white px-4 py-2 text-slate-900"
               >
                 {pets.map((myPet) => (
                   <option key={myPet.id} value={myPet.id}>
