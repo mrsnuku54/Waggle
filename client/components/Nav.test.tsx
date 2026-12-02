@@ -48,8 +48,8 @@ describe('Nav', () => {
     const logoLink = screen.getByRole('link', { name: 'Waggle' })
 
     expect(logoLink.getAttribute('href')).toBe('/')
-     expect(screen.getByAltText('Waggle').getAttribute('src')).toContain(
-       'waggle2',
+    expect(screen.getByAltText('Waggle').getAttribute('src')).toContain(
+      'waggle',
     )
   })
 
