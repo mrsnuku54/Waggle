@@ -40,7 +40,7 @@ describe('HomeView', () => {
   it('shows the pet and links when logged in with a pet', () => {
     renderHome(sampleOwner, samplePets)
 
-    expect(screen.getByText('Welcome, Sam')).toBeTruthy()
+    expect(screen.getByText('Nau Mai, Haere Mai, Sam')).toBeTruthy()
     expect(screen.getByAltText('Max')).toBeTruthy()
     expect(
       screen
