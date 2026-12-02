@@ -26,7 +26,7 @@ const MAX_TILT = 12 // degrees
 
 // Both sides of the card share this look
 const faceStyles =
-  'absolute inset-0 overflow-hidden rounded-2xl border-4 border-amber-300 bg-amber-50 ' +
+  'absolute inset-0 overflow-hidden rounded-3xl border-2 border-amber-300/90 bg-amber-50 shadow-2xl shadow-black/45 ' +
   '[backface-visibility:hidden]'
 
 function show(value: string | number | null | undefined) {
@@ -148,7 +148,7 @@ function BrowseCard({ pet, onSwipe }: Props) {
       tabIndex={0}
       aria-pressed={flipped}
       aria-label={`${pet.name}. Press Enter to flip the card.`}
-      className={`relative mx-auto aspect-[5/7] w-64 max-w-[80vw] select-none rounded-2xl outline-none focus-visible:ring-4 focus-visible:ring-sky-400 ${
+      className={`relative mx-auto aspect-[3/4] w-80 max-w-[90vw] select-none rounded-3xl outline-none ring-1 ring-amber-200/60 focus-visible:ring-4 focus-visible:ring-amber-300 sm:w-96 ${
         swipeable
           ? 'cursor-grab touch-pan-y active:cursor-grabbing'
           : 'cursor-pointer'
@@ -170,7 +170,7 @@ function BrowseCard({ pet, onSwipe }: Props) {
       {/* Glow sits behind the card, so it never flips or tilts */}
       <div
         aria-hidden="true"
-        className="pet-card-glow pointer-events-none absolute inset-0 rounded-2xl"
+        className="pet-card-glow pointer-events-none absolute -inset-1 rounded-3xl bg-amber-300/20 blur-xl"
       />
 
       {/* Tilt layer */}
@@ -185,18 +185,25 @@ function BrowseCard({ pet, onSwipe }: Props) {
           transition={{ duration: reduceMotion ? 0 : 0.6, ease: 'easeInOut' }}
         >
           {/* FRONT */}
-          <div className={`${faceStyles} p-2`} aria-hidden={flipped}>
-            <div className="relative h-full w-full overflow-hidden rounded-xl">
+          <div className={`${faceStyles} p-2.5`} aria-hidden={flipped}>
+            <div className="relative h-full w-full overflow-hidden rounded-2xl bg-slate-900">
               <img
                 src={pet.photo_url}
                 alt={pet.name}
                 draggable={false}
                 className="h-full w-full object-cover"
               />
-              <span className="absolute left-0 top-0 rounded-br-2xl bg-amber-300 px-3 py-1.5 text-lg font-bold uppercase tracking-wide text-slate-900">
+              {/* Bottom gradient vignette for legibility */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-slate-950/80 via-slate-950/30 to-transparent"
+              />
+
+              <span className="absolute left-3 top-3 rounded-xl bg-amber-300 px-3.5 py-1.5 text-lg font-extrabold uppercase tracking-wide text-slate-950 shadow-md sm:text-xl">
                 {pet.name}
               </span>
-              <span className="absolute bottom-2 left-1/2 -translate-x-1/2 rounded-full bg-black/50 px-3 py-1 text-xs text-white">
+
+              <span className="absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-white/20 bg-slate-950/70 px-3.5 py-1 text-xs font-medium tracking-wide text-amber-100 backdrop-blur-sm">
                 Click to flip
               </span>
             </div>
@@ -204,19 +211,30 @@ function BrowseCard({ pet, onSwipe }: Props) {
 
           {/* BACK */}
           <div
-            className={`${faceStyles} flex flex-col gap-2 p-4 [transform:rotateY(180deg)]`}
+            className={`${faceStyles} flex flex-col gap-3 p-5 [transform:rotateY(180deg)]`}
             aria-hidden={!flipped}
           >
-            <h2 className="shrink-0 border-b-2 border-amber-300 pb-2 text-xl font-bold uppercase tracking-wide text-slate-900">
-              {pet.name}
-            </h2>
-            <dl className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto">
+            <div className="flex shrink-0 items-center justify-between border-b-2 border-amber-300/80 pb-2.5">
+              <h2 className="text-2xl font-extrabold uppercase tracking-wide text-slate-900">
+                {pet.name}
+              </h2>
+              <span className="rounded-full bg-amber-200/80 px-2.5 py-0.5 text-xs font-semibold text-amber-950">
+                Profile
+              </span>
+            </div>
+
+            <dl className="flex min-h-0 flex-1 flex-col gap-2.5 overflow-y-auto pr-1">
               {details.map(([label, value]) => (
-                <div key={label}>
-                  <dt className="text-xs font-bold uppercase tracking-wide text-amber-700">
+                <div
+                  key={label}
+                  className="rounded-xl bg-white/75 px-3 py-2 ring-1 ring-amber-200/80"
+                >
+                  <dt className="text-[11px] font-bold uppercase tracking-wider text-amber-800">
                     {label}
                   </dt>
-                  <dd className="text-sm text-slate-800">{show(value)}</dd>
+                  <dd className="mt-0.5 text-sm font-medium text-slate-800">
+                    {show(value)}
+                  </dd>
                 </div>
               ))}
             </dl>
@@ -230,14 +248,14 @@ function BrowseCard({ pet, onSwipe }: Props) {
           <motion.span
             aria-hidden="true"
             style={{ opacity: likeOpacity }}
-            className="pointer-events-none absolute left-3 top-14 z-10 -rotate-12 rounded-md border-4 border-emerald-400 bg-white/70 px-2 py-1 text-2xl font-bold tracking-widest text-emerald-500"
+            className="pointer-events-none absolute left-4 top-14 z-20 -rotate-12 rounded-lg border-4 border-emerald-400 bg-slate-950/75 px-3 py-1 text-2xl font-black tracking-widest text-emerald-400 shadow-lg"
           >
             LIKE
           </motion.span>
           <motion.span
             aria-hidden="true"
             style={{ opacity: passOpacity }}
-            className="pointer-events-none absolute right-3 top-14 z-10 rotate-12 rounded-md border-4 border-rose-400 bg-white/70 px-2 py-1 text-2xl font-bold tracking-widest text-rose-500"
+            className="pointer-events-none absolute right-4 top-14 z-20 rotate-12 rounded-lg border-4 border-rose-400 bg-slate-950/75 px-3 py-1 text-2xl font-black tracking-widest text-rose-400 shadow-lg"
           >
             PASS
           </motion.span>
