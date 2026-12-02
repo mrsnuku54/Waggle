@@ -88,7 +88,7 @@ function HomeView({ owner, pets }: Props) {
             </div>
           )}
 
-          <div className="mt-36 mb-36 scale-150">
+          <div className="my-4">
             <BrowseCard key={pet.id} pet={pet} />
           </div>
 
