@@ -48,7 +48,7 @@ function HomeView({ owner, pets }: Props) {
 
   return (
     <section className="mx-auto flex max-w-3xl flex-col items-center gap-5 p-6 text-center">
-      <h1 className="text-4xl font-bold text-white drop-shadow-[0_0_12px_rgba(192,132,252,0.9)]">
+      <h1 className="text-4xl font-bold text-slate-950">
         Welcome, {owner.name}
       </h1>
       <div
@@ -58,13 +58,13 @@ function HomeView({ owner, pets }: Props) {
 
       {pet ? (
         <>
-             <h2 className="text-xl font-semibold text-white">Your pets</h2>
+          <h2 className="text-xl font-semibold text-slate-900">Your pets</h2>
 
           {pets.length > 1 && (
             <div className="flex items-center gap-2">
               <label
                 htmlFor="choose-pet"
-                className="font-semibold text-white"
+                className="font-semibold text-slate-900"
               >
                 Choose a pet
               </label>
@@ -85,7 +85,7 @@ function HomeView({ owner, pets }: Props) {
 
           <BrowseCard key={pet.id} pet={pet} />
 
-          <p className="max-w-xs text-sm italic text-violet-100">
+          <p className="max-w-xs text-sm italic text-slate-800">
             Click the card to flip it and see {pet.name} details.
           </p>
 

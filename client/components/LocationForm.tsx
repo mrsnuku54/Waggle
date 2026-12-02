@@ -43,8 +43,10 @@ function LocationForm({ initialLocation, onSubmit, isSubmitting = false }: Props
 				Choose your region. We use it to show you pets nearby. It is never shown to other owners.
 			</p>
 
-			<div className="form-field">
-				<label htmlFor="location">Location</label>
+			<div className="form-field flex flex-wrap items-center gap-3">
+				<label htmlFor="location">
+					Location:
+				</label>
 				<select
 					id="location"
 					name="location"
@@ -52,6 +54,7 @@ function LocationForm({ initialLocation, onSubmit, isSubmitting = false }: Props
 					onChange={(e) => setLocation(e.target.value)}
 					aria-invalid={!!error}
 					aria-describedby="location-help location-error"
+					className="rounded-md border-2 border-violet-700 bg-white px-3 py-2 text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-800 focus-visible:ring-offset-2"
 				>
 					<option value="">Choose a location</option>
 					{availableLocations.map((option) => (

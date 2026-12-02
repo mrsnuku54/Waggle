@@ -21,7 +21,7 @@ function Nav({ isLoggedIn, onLogout }: Props) {
   return (
     <nav
       aria-label="Main"
-      className="mx-auto mt-4 flex w-fit max-w-[95vw] flex-wrap items-center justify-center gap-1 rounded-3xl border-2 border-violet-300 bg-white/80 px-3 py-2 shadow-lg backdrop-blur"
+      className="mx-auto flex w-fit max-w-[95vw] flex-wrap items-center justify-center gap-1 rounded-3xl border-2 border-violet-300 bg-white/80 px-3 py-2 shadow-lg backdrop-blur"
     >
       <Link
         to="/"
