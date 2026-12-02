@@ -1,5 +1,6 @@
 import { Link, NavLink } from 'react-router'
 import NotificationNavLink from './NotificationNavLink'
+import waggleLogo from '../assets/waggle-logo.png'
 
 interface Props {
   isLoggedIn: boolean
@@ -27,9 +28,9 @@ function Nav({ isLoggedIn, onLogout }: Props) {
         className="mr-2 flex items-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600 focus-visible:ring-offset-2"
       >
         <img
-          src="/images/waggle.png"
+           src={waggleLogo}
           alt="Waggle"
-          className="h-14 w-auto md:h-20"
+          className="h-14 w-auto mix-blend-multiply md:h-20"
         />
       </Link>
 
