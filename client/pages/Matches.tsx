@@ -5,6 +5,7 @@ import PetCard from '../components/PetCard'
 import { useMatches } from '../hooks/useMatches'
 import { useMyPets } from '../hooks/useMyPets'
 import { useOwner } from '../hooks/useOwner'
+import LovePotionBackground from '../components/LovePotionBackground'
 
 function Matches() {
   const owner = useOwner()
@@ -70,6 +71,8 @@ function Matches() {
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 z-0 bg-slate-950/60 backdrop-blur-[1.5px]"
       />
+
+      <LovePotionBackground layerClass="z-[1]" />
 
       {content}
     </section>

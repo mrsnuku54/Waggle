@@ -51,12 +51,12 @@ function HomeView({ owner, pets }: Props) {
     <section className="relative z-10 mx-auto flex max-w-3xl flex-col items-center gap-5 p-6 text-center">
       <LovePotionBackground />
 
-        <h1 className="text-4xl font-bold text-[#0ea5ff] [text-shadow:-2px_-2px_0_#fff,2px_-2px_0_#fff,-2px_2px_0_#fff,2px_2px_0_#fff,0_-2px_0_#fff,0_2px_0_#fff,-2px_0_0_#fff,2px_0_0_#fff]">
-        Nau Mai, Haere Mai, {owner.name}
+      <h1 className="text-4xl font-bold text-yellow-400 [text-shadow:-2px_-2px_0_#fff,2px_-2px_0_#fff,-2px_2px_0_#fff,2px_2px_0_#fff,0_-2px_0_#fff,0_2px_0_#fff,-2px_0_0_#fff,2px_0_0_#fff]">
+        Nau mai, haere mai, {owner.name}
       </h1>
       <div
         aria-hidden="true"
-        className="h-1 w-56 rounded-full bg-gradient-to-r from-transparent via-[#0ea5ff] to-transparent"
+        className="h-1 w-56 rounded-full bg-gradient-to-r from-transparent via-yellow-400  to-transparent"
       />
 
       {pet ? (
@@ -66,10 +66,10 @@ function HomeView({ owner, pets }: Props) {
           </h2>
 
           {pets.length > 1 && (
-            <div className="flex items-center gap-2 rounded-full bg-white/90 py-1 pl-4 pr-1">
+            <div className="flex items-center gap-2 rounded-full bg-slate-950/70 py-1 pl-4 pr-1">
               <label
                 htmlFor="choose-pet"
-                className="font-semibold text-[#0ea5ff]"
+             className="font-semibold text-yellow-400"
               >
                 Choose a pet
               </label>
@@ -88,11 +88,11 @@ function HomeView({ owner, pets }: Props) {
             </div>
           )}
 
-          <div className="mt-36 mb-36 scale-150">
+          <div className="my-2">
             <BrowseCard key={pet.id} pet={pet} />
           </div>
 
-          <p className="rounded-full bg-white/90 px-4 py-1 text-sm font-semibold italic text-[#0ea5ff]">
+        <p className="rounded-full bg-slate-950/70 px-4 py-1 text-sm font-semibold italic text-yellow-400">
             Click the card to flip it and see {pet.name} details.
           </p>
 

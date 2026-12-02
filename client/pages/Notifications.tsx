@@ -8,6 +8,7 @@ import {
 import { useOwner } from '../hooks/useOwner'
 import { useNotifications } from '../hooks/useNotifications'
 import { usePushNotifications } from '../hooks/usePushNotifications'
+import LovePotionBackground from '../components/LovePotionBackground'
 
 function Notifications() {
   const owner = useOwner()
@@ -50,6 +51,8 @@ function Notifications() {
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 z-0 bg-slate-950/60 backdrop-blur-[1.5px]"
       />
+
+      <LovePotionBackground layerClass="z-[1]" />
 
       <div className="relative z-20 flex w-full max-w-3xl flex-col gap-6">
         {content}

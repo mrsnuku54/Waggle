@@ -7,6 +7,7 @@ import { useAddSwipe } from '../hooks/useAddSwipe'
 import { useBrowsePets } from '../hooks/useBrowsePets'
 import { useMyPets } from '../hooks/useMyPets'
 import { useOwner } from '../hooks/useOwner'
+import LovePotionBackground from '../components/LovePotionBackground'
 
 function Browse() {
   const owner = useOwner()
@@ -139,7 +140,7 @@ function Browse() {
 
   if (petsQuery.isPending) {
     return (
-      <section className="browse relative flex min-h-screen flex-col items-center justify-center gap-4 px-4 py-8">
+       <section className="browse relative flex min-h-[70vh] flex-col items-center justify-center gap-4">
         <div
           aria-hidden="true"
           style={{ backgroundImage: `url(${waggleBg})` }}
@@ -199,7 +200,7 @@ function Browse() {
         className="pointer-events-none fixed inset-0 z-0 bg-cover bg-center bg-no-repeat"
       />
 
-      {/* Full-page shaded overlay: gets darker/moodier when a card is active */}
+       {/* Full-page shaded overlay: gets darker/moodier when a card is active */}
       <div
         aria-hidden="true"
         className={`pointer-events-none fixed inset-0 z-0 transition-all duration-300 ${
@@ -208,6 +209,8 @@ function Browse() {
             : 'bg-slate-950/35'
         }`}
       />
+
+       <LovePotionBackground layerClass="z-[1]" />
 
       {/* Lower-contrast heading & counter so the card + dropdown stand out */}
       <div className="relative z-10 flex flex-col items-center gap-1 text-center">
