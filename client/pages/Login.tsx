@@ -6,6 +6,7 @@ import SignUp from './SignUp'
 import { LoginData } from '../../models/owners'
 import { supabase } from '../../supabase'
 import waggleBg from '../assets/waggle-login-bg.png'
+import { useQueryClient } from '@tanstack/react-query'
 
 type Tab = 'login' | 'signup'
 
@@ -15,6 +16,7 @@ interface Props {
 
 function Login({ initialTab = 'login' }: Props) {
   const navigate = useNavigate()
+  const queryClient = useQueryClient()
   const [serverError, setServerError] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isGoogleLoading, setIsGoogleLoading] = useState(false)
@@ -30,7 +32,9 @@ function Login({ initialTab = 'login' }: Props) {
         email: data.email,
         password: data.password,
       })
+
       if (error) throw error
+       queryClient.removeQueries()
       navigate('/')
     } catch (error) {
       const message = error instanceof Error ? error.message : ''
