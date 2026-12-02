@@ -2,13 +2,12 @@ import { useEffect, useState } from 'react'
 import { Outlet, useLocation, useNavigate } from 'react-router'
 import Nav from './Nav'
 import { supabase } from '../../supabase'
-import waggleBackground from '../assets/waggle-background.png'
+import waggleBackground from '../assets/DesignerGood.png'
 
 function Layout() {
   const navigate = useNavigate()
   const location = useLocation()
   const isAuthPage = location.pathname === '/login' || location.pathname === '/signup'
-  const isHomePage = location.pathname === '/'
   const [isLoggedIn, setIsLoggedIn] = useState(false)
   const [logoutError, setLogoutError] = useState('')
 
@@ -35,13 +34,13 @@ function Layout() {
   }
 
   return (
-   <div
+    <div
       className={`min-h-screen text-slate-900 ${
-        isHomePage
-          ? 'bg-cover bg-center bg-fixed'
-          : 'bg-[linear-gradient(135deg,#e9d5ff_0%,#c4b5fd_50%,#a78bfa_100%)]'
+        isAuthPage ? '' : 'bg-cover bg-center bg-fixed'
       }`}
-      style={isHomePage ? { backgroundImage: `url(${waggleBackground})` } : undefined}
+      style={
+        isAuthPage ? undefined : { backgroundImage: `url(${waggleBackground})` }
+      }
     >
            {!isAuthPage && (
         <header>
@@ -49,7 +48,11 @@ function Layout() {
           <Nav isLoggedIn={isLoggedIn} onLogout={handleLogout} />
         </header>
       )}
-      <main>
+      <main
+        className={
+          isAuthPage ? undefined : 'min-h-[calc(100vh-5rem)] bg-white/80'
+        }
+      >
         <Outlet />
       </main>
     </div>
