@@ -32,9 +32,9 @@ function Login({ initialTab = 'login' }: Props) {
         email: data.email,
         password: data.password,
       })
-      
+
       if (error) throw error
-      await queryClient.invalidateQueries()
+       queryClient.removeQueries()
       navigate('/')
     } catch (error) {
       const message = error instanceof Error ? error.message : ''
