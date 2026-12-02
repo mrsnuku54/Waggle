@@ -49,7 +49,7 @@ describe('Nav', () => {
 
     expect(logoLink.getAttribute('href')).toBe('/')
      expect(screen.getByAltText('Waggle').getAttribute('src')).toContain(
-      'waggle-logo',
+       'waggle2',
     )
   })
 

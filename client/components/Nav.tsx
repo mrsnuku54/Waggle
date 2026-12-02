@@ -1,6 +1,6 @@
 import { Link, NavLink } from 'react-router'
 import NotificationNavLink from './NotificationNavLink'
-import waggleLogo from '../assets/waggle-logo.png'
+import waggleLogo from '../assets/waggle2.png'
 
 interface Props {
   isLoggedIn: boolean
