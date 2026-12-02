@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Outlet, useLocation, useNavigate } from 'react-router'
 import Nav from './Nav'
 import { supabase } from '../../supabase'
+import waggleTeam from '../assets/waggle-fam.png'
 
 function Layout() {
   const navigate = useNavigate()
@@ -34,13 +35,15 @@ function Layout() {
   }
 
   return (
-          <div
+        <div
       className={`min-h-screen bg-fixed text-slate-900 ${
         isHomePage
-          ? 'bg-[radial-gradient(ellipse_at_50%_60%,#c084fc_0%,#9333ea_30%,#6b21a8_60%,#3b0764_100%)]'
+          ? 'bg-[#7c4dce] bg-cover bg-center'
           : 'bg-[linear-gradient(135deg,#e9d5ff_0%,#c4b5fd_50%,#a78bfa_100%)]'
       }`}
+      style={isHomePage ? { backgroundImage: `url(${waggleTeam})` } : undefined}
     >
+      
       {!isAuthPage && (
         <header>
           {logoutError && <p role="alert">{logoutError}</p>}

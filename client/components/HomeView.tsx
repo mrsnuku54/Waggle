@@ -48,26 +48,28 @@ function HomeView({ owner, pets }: Props) {
   const pet = pets.find((myPet) => myPet.id === selectedPetId) ?? pets[0]
 
   return (
-      <section className="relative z-10 mx-auto flex max-w-3xl flex-col items-center gap-5 p-6 text-center">
+    <section className="relative z-10 mx-auto flex max-w-3xl flex-col items-center gap-5 p-6 text-center">
       <LovePotionBackground />
 
-      <h1 className="text-4xl font-bold text-white drop-shadow-[0_0_12px_rgba(192,132,252,0.9)]">
+      <h1 className="text-4xl font-bold text-[#0ea5ff]">
         Nau Mai, Haere Mai, {owner.name}
       </h1>
       <div
         aria-hidden="true"
-        className="h-1 w-56 rounded-full bg-gradient-to-r from-transparent via-violet-300 to-transparent"
+        className="h-1 w-56 rounded-full bg-gradient-to-r from-transparent via-[#0ea5ff] to-transparent"
       />
 
       {pet ? (
         <>
-          <h2 className="text-xl font-semibold text-white">Your pets</h2>
+          <h2 className="text-2xl font-extrabold text-[#3dff8c] drop-shadow-[0_2px_3px_rgba(30,5,56,0.55)]">
+            Your pets
+          </h2>
 
           {pets.length > 1 && (
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 rounded-full bg-white/90 py-1 pl-4 pr-1">
               <label
                 htmlFor="choose-pet"
-                className="font-semibold text-white"
+                className="font-semibold text-[#0ea5ff]"
               >
                 Choose a pet
               </label>
@@ -86,11 +88,11 @@ function HomeView({ owner, pets }: Props) {
             </div>
           )}
 
-            <div className="my-24 scale-150">
+          <div className="my-24 scale-150">
             <BrowseCard key={pet.id} pet={pet} />
           </div>
 
-          <p className="max-w-xs text-sm italic text-violet-100">
+          <p className="rounded-full bg-white/90 px-4 py-1 text-sm font-semibold italic text-[#0ea5ff]">
             Click the card to flip it and see {pet.name} details.
           </p>
 
