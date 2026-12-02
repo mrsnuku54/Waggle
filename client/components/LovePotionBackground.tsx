@@ -29,7 +29,12 @@ const bubbleStyle =
   'bg-[radial-gradient(circle_at_30%_25%,rgba(255,255,255,0.95)_0%,rgba(255,255,255,0.35)_18%,rgba(233,213,255,0.18)_45%,rgba(168,85,247,0.25)_75%,rgba(126,34,206,0.45)_100%)] ' +
   'shadow-[0_0_30px_rgba(233,213,255,0.9),inset_-10px_-14px_30px_rgba(88,28,135,0.45)]'
 
-function LovePotionBackground() {
+interface Props {
+  // Which layer the background sits on (default: behind the page content)
+  layerClass?: string
+}
+
+function LovePotionBackground({ layerClass = '-z-10' }: Props) {
   const reduceMotion = useReducedMotion()
 
   // 3D float: drifts side to side, bobs up and down, turns, and zooms in and out
@@ -47,7 +52,7 @@ function LovePotionBackground() {
   }
 
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+      <div aria-hidden="true" className={`pointer-events-none fixed inset-0 overflow-hidden ${layerClass}`}>
       {hearts.map((heart, index) => (
         <motion.span
           key={`heart-${index}`}
