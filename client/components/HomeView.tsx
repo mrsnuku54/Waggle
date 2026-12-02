@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 import { Owner } from '../../models/owners'
 import { Pet } from '../../models/pets'
 import BrowseCard from './BrowseCard'
+import LovePotionBackground from './LovePotionBackground'
 
 interface Props {
   owner: Owner | null
@@ -14,22 +15,6 @@ const focusRing =
 
 const buttonClass = `rounded-full bg-violet-600 px-8 py-3 text-lg font-semibold text-white shadow-[0_0_25px_rgba(192,132,252,0.9)] hover:bg-violet-700 ${focusRing}`
 const linkClass = `rounded-full border-2 border-violet-600 bg-white px-8 py-3 text-lg font-semibold text-violet-950 hover:bg-violet-50 ${focusRing}`
-
-// Floating pets and sparkles behind the Home page (decoration only)
-const sparkles = [
-  { emoji: '🐶', className: 'left-[8%] top-[25%] text-7xl -rotate-12' },
-  { emoji: '🐱', className: 'left-[16%] top-[62%] text-6xl' },
-  { emoji: '🐰', className: 'right-[10%] top-[27%] text-7xl rotate-12' },
-  { emoji: '🦜', className: 'right-[16%] top-[64%] text-6xl' },
-  { emoji: '🐾', className: 'left-[28%] top-[14%] text-4xl' },
-  { emoji: '🐾', className: 'right-[28%] top-[15%] text-4xl' },
-  { emoji: '✦', className: 'left-[14%] top-[20%] text-2xl text-white animate-pulse' },
-  { emoji: '✦', className: 'left-[8%] top-[47%] text-xl text-white animate-pulse' },
-  { emoji: '✧', className: 'left-[23%] top-[56%] text-lg text-white animate-pulse' },
-  { emoji: '✧', className: 'right-[14%] top-[22%] text-xl text-white animate-pulse' },
-  { emoji: '✦', className: 'right-[9%] top-[48%] text-lg text-white animate-pulse' },
-  { emoji: '✦', className: 'right-[23%] top-[58%] text-2xl text-white animate-pulse' },
-]
 
 function HomeView({ owner, pets }: Props) {
   const [selectedPetId, setSelectedPetId] = useState<number | undefined>(
@@ -63,20 +48,11 @@ function HomeView({ owner, pets }: Props) {
   const pet = pets.find((myPet) => myPet.id === selectedPetId) ?? pets[0]
 
   return (
-    <section className="relative z-10 mx-auto flex max-w-3xl flex-col items-center gap-5 p-6 text-center">
-      <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10">
-        {sparkles.map((item, index) => (
-          <span
-            key={index}
-            className={`absolute drop-shadow-[0_0_14px_rgba(233,213,255,1)] ${item.className}`}
-          >
-            {item.emoji}
-          </span>
-        ))}
-      </div>
+      <section className="relative z-10 mx-auto flex max-w-3xl flex-col items-center gap-5 p-6 text-center">
+      <LovePotionBackground />
 
       <h1 className="text-4xl font-bold text-white drop-shadow-[0_0_12px_rgba(192,132,252,0.9)]">
-        Welcome, {owner.name}
+        Nau Mai, Haere Mai, {owner.name}
       </h1>
       <div
         aria-hidden="true"
@@ -110,7 +86,7 @@ function HomeView({ owner, pets }: Props) {
             </div>
           )}
 
-          <div className="my-10 scale-125">
+            <div className="my-24 scale-150">
             <BrowseCard key={pet.id} pet={pet} />
           </div>
 
