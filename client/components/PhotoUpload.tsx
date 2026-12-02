@@ -43,13 +43,12 @@ function PhotoUpload({ photo, onChange, altText }: Props) {
       </legend>
 
       <div className="flex flex-wrap items-center gap-3">
-        <label
-          htmlFor="photo"
-          className="inline-flex cursor-pointer items-center gap-2 rounded-xl border-2 border-amber-300/90 bg-white px-4 py-2.5 text-sm font-bold text-slate-900 shadow-sm transition-all duration-150 hover:border-amber-400 hover:bg-amber-100/70 focus-within:ring-4 focus-within:ring-amber-300/40"
-        >
+        <div className="inline-flex items-center gap-2 rounded-xl border-2 border-amber-300/90 bg-white px-4 py-2.5 text-sm font-bold text-slate-900 shadow-sm transition-all duration-150 hover:border-amber-400 hover:bg-amber-100/70 focus-within:ring-4 focus-within:ring-amber-300/40">
           <span aria-hidden="true">📷</span>
-          <span>{photo ? 'Change photo' : 'Add photo'}</span>
-        </label>
+          <label htmlFor="photo" className="cursor-pointer">
+            {photo ? 'Change photo' : 'Add photo'}
+          </label>
+        </div>
 
         <input
           id="photo"

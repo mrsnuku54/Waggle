@@ -61,7 +61,7 @@ function LocationForm({
           htmlFor="location"
           className="block text-xs font-bold uppercase tracking-wider text-violet-200/90"
         >
-          Location
+          Location:
         </label>
 
         <div className="relative mt-1.5">

@@ -107,6 +107,36 @@ function Browse() {
     )
   }
 
+  if (!owner.data.location) {
+    return (
+      <section className="browse relative flex min-h-[calc(100vh-6rem)] flex-col items-center justify-center gap-4 px-4 py-8 text-center">
+        <div
+          aria-hidden="true"
+          style={{ backgroundImage: `url(${waggleBg})` }}
+          className="pointer-events-none fixed inset-0 z-0 bg-cover bg-center bg-no-repeat"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 z-0 bg-slate-950/60 backdrop-blur-[2px]"
+        />
+        <div className="relative z-10 flex max-w-md flex-col items-center gap-4 rounded-3xl border border-amber-300/60 bg-slate-950/75 p-6 text-amber-50 shadow-2xl backdrop-blur-md">
+          <h1 className="text-3xl font-extrabold tracking-tight text-amber-300">
+            Browse
+          </h1>
+          <p className="text-sm leading-relaxed text-amber-100">
+            Choose your location before browsing pets in your region.
+          </p>
+          <Link
+            to="/settings"
+            className="rounded-2xl border-2 border-amber-300 bg-amber-300 px-5 py-2.5 text-sm font-extrabold uppercase tracking-wide text-slate-950 shadow transition hover:bg-amber-400"
+          >
+            Set your location
+          </Link>
+        </div>
+      </section>
+    )
+  }
+
   if (petsQuery.isPending) {
     return (
       <section className="browse relative flex min-h-screen flex-col items-center justify-center gap-4 px-4 py-8">

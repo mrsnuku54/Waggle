@@ -164,7 +164,7 @@ function PetForm({
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div className="form-field">
           <label htmlFor="age" className={labelStyles}>
-            Age (years)
+            Age
           </label>
           <input
             id="age"
