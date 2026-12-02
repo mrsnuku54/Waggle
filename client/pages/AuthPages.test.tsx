@@ -23,10 +23,13 @@ function renderLogin(initialTab?: 'login' | 'signup') {
 
 describe('Google button on auth pages', () => {
 	it('shows on the sign up page', () => {
+		const queryClient = new QueryClient()
 		render(
-			<MemoryRouter>
-				<SignUp />
-			</MemoryRouter>,
+			<QueryClientProvider client={queryClient}>
+				<MemoryRouter>
+					<SignUp />
+				</MemoryRouter>
+			</QueryClientProvider>,
 		)
 		expect(screen.getByRole('button', { name: 'Continue with Google' })).toBeTruthy()
 	})
