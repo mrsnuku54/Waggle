@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router'
+import { useQueryClient } from '@tanstack/react-query'
 import SignUpForm from '../components/SignUpForm'
 import GoogleButton from '../components/GoogleButton'
 import { SignUpData } from '../../models/owners'
@@ -7,6 +8,7 @@ import { supabase } from '../../supabase'
 
 function SignUp() {
   const navigate = useNavigate()
+  const queryClient = useQueryClient()
   const [serverError, setServerError] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isGoogleLoading, setIsGoogleLoading] = useState(false)
@@ -23,6 +25,7 @@ function SignUp() {
       })
       if (error) throw error
 
+      queryClient.removeQueries()
       navigate('/pets/new')
     } catch (error) {
       const message = error instanceof Error ? error.message : ''
