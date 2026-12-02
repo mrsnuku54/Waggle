@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
-import waggleBg from '../assets/waggle-login-bg.png'
+import waggleBg from '../assets/photoWithNoWaggle.png'
 import BrowseCard from '../components/BrowseCard'
 import SwipeButtons from '../components/SwipeButtons'
 import { useAddSwipe } from '../hooks/useAddSwipe'
@@ -181,10 +181,10 @@ function Browse() {
 
       {/* Lower-contrast heading & counter so the card + dropdown stand out */}
       <div className="relative z-10 flex flex-col items-center gap-1 text-center">
-        <h1 className="text-3xl font-extrabold tracking-tight text-slate-200/75">
+        <h1 className="text-3xl font-extrabold tracking-tight text-amber-300">
           Browse
         </h1>
-        <p className="text-xs font-medium uppercase tracking-widest text-slate-300/65">
+        <p className="text-xs font-medium uppercase tracking-widest text-amber-300">
           {index + 1} of {pets.length}
         </p>
       </div>

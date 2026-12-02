@@ -38,6 +38,7 @@ function show(value: string | number | null | undefined) {
 function BrowseCard({ pet, onSwipe }: Props) {
   const swipeable = Boolean(onSwipe)
   const [flipped, setFlipped] = useState(false)
+  const [isZoomedCrop, setIsZoomedCrop] = useState(false)
   const reduceMotion = useReducedMotion()
 
   const leaving = useRef(false) // card is already flying off
@@ -186,24 +187,53 @@ function BrowseCard({ pet, onSwipe }: Props) {
         >
           {/* FRONT */}
           <div className={`${faceStyles} p-2.5`} aria-hidden={flipped}>
-            <div className="relative h-full w-full overflow-hidden rounded-2xl bg-slate-900">
+            <div className="relative h-full w-full overflow-hidden rounded-2xl bg-slate-950">
+              {/* Blurred ambient fill behind full uncropped photo */}
+              {!isZoomedCrop ? (
+                <img
+                  src={pet.photo_url}
+                  alt=""
+                  aria-hidden="true"
+                  draggable={false}
+                  className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-40 blur-xl"
+                />
+              ) : null}
+
               <img
                 src={pet.photo_url}
                 alt={pet.name}
                 draggable={false}
-                className="h-full w-full object-cover"
+                className={`relative h-full w-full transition-all duration-300 ${
+                  isZoomedCrop
+                    ? 'object-cover object-top'
+                    : 'object-contain p-2'
+                }`}
               />
+
               {/* Bottom gradient vignette for legibility */}
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-slate-950/80 via-slate-950/30 to-transparent"
               />
 
-              <span className="absolute left-3 top-3 rounded-xl bg-amber-300 px-3.5 py-1.5 text-lg font-extrabold uppercase tracking-wide text-slate-950 shadow-md sm:text-xl">
+              <span className="absolute left-3 top-3 z-10 rounded-xl bg-amber-300 px-3.5 py-1.5 text-lg font-extrabold uppercase tracking-wide text-slate-950 shadow-md sm:text-xl">
                 {pet.name}
               </span>
 
-              <span className="absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-white/20 bg-slate-950/70 px-3.5 py-1 text-xs font-medium tracking-wide text-amber-100 backdrop-blur-sm">
+              <button
+                type="button"
+                onPointerDown={(e) => e.stopPropagation()}
+                onClick={(e) => {
+                  e.stopPropagation()
+                  setIsZoomedCrop((prev) => !prev)
+                }}
+                aria-pressed={isZoomedCrop}
+                className="absolute right-3 top-3 z-10 cursor-pointer rounded-full border border-amber-300/60 bg-slate-950/75 px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-amber-300 shadow-md backdrop-blur-md transition hover:border-amber-300 hover:bg-amber-300 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+              >
+                {isZoomedCrop ? 'Full photo' : 'Zoom top'}
+              </button>
+
+              <span className="pointer-events-none absolute bottom-3 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-full border border-white/20 bg-slate-950/70 px-3.5 py-1 text-xs font-medium tracking-wide text-amber-100 backdrop-blur-sm">
                 Click to flip
               </span>
             </div>
