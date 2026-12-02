@@ -1,3 +1,4 @@
+import { Navigate } from 'react-router'
 import HomeView from '../components/HomeView'
 import { useMyPets } from '../hooks/useMyPets'
 import { useOwner } from '../hooks/useOwner'
@@ -11,11 +12,15 @@ function Home() {
 	}
 
 	if (owner.isError) {
+		// Not logged in: show the Waggle welcome page instead of an error
+		if (owner.error.message.toLowerCase().includes('session missing')) {
+			return <Navigate to="/login" replace />
+		}
 		return <p role="alert">Could not load your profile: {owner.error.message}</p>
 	}
 
 	if (!owner.data) {
-		return <HomeView owner={null} pets={[]} />
+		return <Navigate to="/login" replace />
 	}
 
 	if (pets.isPending) {

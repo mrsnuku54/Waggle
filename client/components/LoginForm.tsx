@@ -7,6 +7,12 @@ interface Props {
 	isSubmitting?: boolean
 }
 
+const fieldClass = 'flex flex-col gap-1'
+const labelClass = 'text-sm font-semibold text-purple-950'
+const inputClass =
+	'rounded-xl border-2 border-purple-300 px-4 py-2 focus:border-purple-600 focus:outline-none aria-[invalid=true]:border-red-400'
+const errorClass = 'text-sm text-red-600'
+
 function LoginForm({ onSubmit, serverError, isSubmitting = false }: Props) {
 	const [form, setForm] = useState({ email: '', password: '' })
 	const [errors, setErrors] = useState({ email: '', password: '' })
@@ -30,11 +36,20 @@ function LoginForm({ onSubmit, serverError, isSubmitting = false }: Props) {
 	}
 
 	return (
-		<form className="login-form" onSubmit={handleSubmit} noValidate>
-			{serverError && <p role="alert" className="form-error">{serverError}</p>}
+		<form className="flex flex-col gap-4" onSubmit={handleSubmit} noValidate>
+			{serverError && (
+				<p
+					role="alert"
+					className="rounded-xl border border-red-300 bg-red-50 px-4 py-2 text-sm text-red-700"
+				>
+					{serverError}
+				</p>
+			)}
 
-			<div className="form-field">
-				<label htmlFor="email">Email</label>
+			<div className={fieldClass}>
+				<label htmlFor="email" className={labelClass}>
+					Email
+				</label>
 				<input
 					id="email"
 					name="email"
@@ -44,12 +59,19 @@ function LoginForm({ onSubmit, serverError, isSubmitting = false }: Props) {
 					onChange={handleChange}
 					aria-invalid={!!errors.email}
 					aria-describedby="email-error"
+					className={inputClass}
 				/>
-				{errors.email && <p id="email-error" className="form-error">{errors.email}</p>}
+				{errors.email && (
+					<p id="email-error" className={errorClass}>
+						{errors.email}
+					</p>
+				)}
 			</div>
 
-			<div className="form-field">
-				<label htmlFor="password">Password</label>
+			<div className={fieldClass}>
+				<label htmlFor="password" className={labelClass}>
+					Password
+				</label>
 				<input
 					id="password"
 					name="password"
@@ -59,11 +81,20 @@ function LoginForm({ onSubmit, serverError, isSubmitting = false }: Props) {
 					onChange={handleChange}
 					aria-invalid={!!errors.password}
 					aria-describedby="password-error"
+					className={inputClass}
 				/>
-				{errors.password && <p id="password-error" className="form-error">{errors.password}</p>}
+				{errors.password && (
+					<p id="password-error" className={errorClass}>
+						{errors.password}
+					</p>
+				)}
 			</div>
 
-			<button type="submit" disabled={isSubmitting}>
+			<button
+				type="submit"
+				disabled={isSubmitting}
+				className="rounded-full bg-purple-700 py-3 font-bold text-white hover:bg-purple-800 disabled:opacity-60"
+			>
 				{isSubmitting ? 'Logging in…' : 'Log in'}
 			</button>
 		</form>

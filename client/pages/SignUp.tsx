@@ -58,16 +58,18 @@ function SignUp() {
   }
 
   return (
-    <section className="signup">
-      <h1>Create your account</h1>
+    <div>
+      <h3 className="mb-4 text-center text-lg font-semibold text-purple-950">
+        Create your account
+      </h3>
       <SignUpForm
         onSubmit={handleSubmit}
         serverError={serverError}
         isSubmitting={isSubmitting}
       />
-      <p className="divider">or</p>
+      <p className="my-3 text-center text-sm text-gray-500">or</p>
       <GoogleButton onClick={handleGoogle} isLoading={isGoogleLoading} />
-    </section>
+    </div>
   )
 }
 
