@@ -7,6 +7,7 @@ import { useAddSwipe } from '../hooks/useAddSwipe'
 import { useBrowsePets } from '../hooks/useBrowsePets'
 import { useMyPets } from '../hooks/useMyPets'
 import { useOwner } from '../hooks/useOwner'
+import LovePotionBackground from '../components/LovePotionBackground'
 
 function Browse() {
   const owner = useOwner()
@@ -139,7 +140,8 @@ function Browse() {
 
   if (petsQuery.isPending) {
     return (
-      <section className="browse relative flex min-h-screen flex-col items-center justify-center gap-4 px-4 py-8">
+        <section className="browse relative z-10 flex min-h-[70vh] flex-col items-center justify-center gap-4">
+      <LovePotionBackground />
         <div
           aria-hidden="true"
           style={{ backgroundImage: `url(${waggleBg})` }}
