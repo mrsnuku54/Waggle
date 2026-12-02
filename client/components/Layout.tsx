@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Outlet, useLocation, useNavigate } from 'react-router'
 import Nav from './Nav'
 import { supabase } from '../../supabase'
+import waggleBackground from '../assets/DesignerGood.png'
 import waggleTeam from '../assets/waggle-fam.png'
 
 function Layout() {
@@ -35,22 +36,25 @@ function Layout() {
   }
 
   return (
-        <div
-      className={`min-h-screen bg-fixed text-slate-900 ${
-        isHomePage
-          ? 'bg-[#7c4dce] bg-cover bg-center'
-          : 'bg-[linear-gradient(135deg,#e9d5ff_0%,#c4b5fd_50%,#a78bfa_100%)]'
-      }`}
-      style={isHomePage ? { backgroundImage: `url(${waggleTeam})` } : undefined}
+    <div
+      className={`min-h-screen text-slate-900 ${isAuthPage ? '' : 'bg-cover bg-center bg-fixed'}`}
+      style={
+        isAuthPage
+          ? undefined
+          : { backgroundImage: `url(${isHomePage ? waggleTeam : waggleBackground})` }
+      }
     >
-      
       {!isAuthPage && (
         <header>
           {logoutError && <p role="alert">{logoutError}</p>}
           <Nav isLoggedIn={isLoggedIn} onLogout={handleLogout} />
         </header>
       )}
-      <main>
+      <main
+        className={
+          isAuthPage || isHomePage ? undefined : 'min-h-[calc(100vh-5rem)] bg-white/80'
+        }
+      >
         <Outlet />
       </main>
     </div>

@@ -38,6 +38,21 @@ describe('Nav', () => {
     expect(screen.queryByRole('button', { name: 'Log out' })).toBeNull()
   })
 
+  it('shows the Waggle logo as a link to the home page', () => {
+    render(
+      <MemoryRouter>
+        <Nav isLoggedIn={false} onLogout={vi.fn()} />
+      </MemoryRouter>,
+    )
+
+    const logoLink = screen.getByRole('link', { name: 'Waggle' })
+
+    expect(logoLink.getAttribute('href')).toBe('/')
+    expect(screen.getByAltText('Waggle').getAttribute('src')).toContain(
+      'waggle',
+    )
+  })
+
   it('shows the app links when logged in', () => {
     render(
       <MemoryRouter>
